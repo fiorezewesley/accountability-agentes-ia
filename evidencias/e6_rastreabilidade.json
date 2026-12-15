@@ -1,0 +1,248 @@
+{
+  "url": "http://127.0.0.1:18545",
+  "subida": {
+    "como": "subido pelo experimento (docker compose)",
+    "segundos_ate_produzir_blocos": 17.1
+  },
+  "no": {
+    "cliente": "besu/v26.10.2/linux-x86_64/openjdk-java-25",
+    "chain_id": 1337,
+    "consenso": "QBFT",
+    "validadores": [
+      "0xef4bf21993e4a55074bc65b95d776424bc2ec491"
+    ],
+    "bloco_atual": 7,
+    "segundos_por_bloco_medido": 1.0,
+    "gas_price_rpc_wei": 0,
+    "base_fee_wei": 0
+  },
+  "implantacao": {
+    "ok": true,
+    "enviada": true,
+    "tx": "0xd06124f22160304f96b6eb5eb50995ab91770f9fe1e46208a4aa995622c1523b",
+    "bloco": 8,
+    "gas_usado": 467446,
+    "preco_gas_wei": 0,
+    "custo_wei": 0,
+    "ms_ate_recibo": 489.83,
+    "conta": "0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73",
+    "endereco": "0x42699A7612A82f1d9C36148af9C77354759b210b",
+    "bytes_bytecode": 1949
+  },
+  "ciclo": {
+    "0_tools_mcp": [
+      "emitir_credencial",
+      "verificar_credencial",
+      "hash_sha256",
+      "ancorar_credencial",
+      "revogar_credencial",
+      "consultar_rastro"
+    ],
+    "1_emitida_via_mcp": {
+      "id": "urn:uuid:c3912e7f-f61e-4e48-8aae-62b01a638c29",
+      "emissor": "did:key:z6MkntGAF8q72gDiTYZUgnLjaoBACSCDp48wgCsVbbUNiwwi"
+    },
+    "2_ancorada_via_mcp": {
+      "hash_credencial": "0x9fbb672e0d7d190478353d66a0e8ad2ba4beabb5c656f0709cdf7981b242526b",
+      "ok": true,
+      "enviada": true,
+      "tx": "0x630a4b103bbed6d536b989579a0efd5c88de2821d8baf687bcf19ad5aeecb20d",
+      "bloco": 11,
+      "gas_usado": 113819,
+      "preco_gas_wei": 0,
+      "custo_wei": 0,
+      "ms_ate_recibo": 1036.36,
+      "conta": "0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73"
+    },
+    "0_skills_a2a": [
+      "emitir_credencial",
+      "verificar_credencial",
+      "hash_sha256",
+      "auditoria_lote",
+      "verificar_com_rastro"
+    ],
+    "3_verificada_via_a2a": {
+      "valida": true,
+      "ledger": {
+        "estado": "ATIVA",
+        "hash_credencial": "0x9fbb672e0d7d190478353d66a0e8ad2ba4beabb5c656f0709cdf7981b242526b",
+        "revogada_em": null,
+        "conta_emissora": "0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73",
+        "ancorada_em": 1794920286.0,
+        "did_confere": true
+      },
+      "evento_registrado": {
+        "tx": "0x56f340d4b07e8210b82f643e911df2b0fb352c3abb6e1c2a69fd7ab3ece71a62",
+        "bloco": 12.0
+      },
+      "problemas": [],
+      "assinatura": {
+        "valida": true,
+        "emissor": "did:key:z6MkntGAF8q72gDiTYZUgnLjaoBACSCDp48wgCsVbbUNiwwi",
+        "motivo": "assinatura Ed25519 confere"
+      }
+    },
+    "4_revogada_via_mcp": {
+      "hash_credencial": "0x9fbb672e0d7d190478353d66a0e8ad2ba4beabb5c656f0709cdf7981b242526b",
+      "ok": true,
+      "enviada": true,
+      "tx": "0xd864ac87aaa6907c7f9fa66bb575bc9cc60c91305d52da1765f7ed6f2c88a55a",
+      "bloco": 13,
+      "gas_usado": 33134,
+      "preco_gas_wei": 0,
+      "custo_wei": 0,
+      "ms_ate_recibo": 975.26,
+      "conta": "0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73"
+    },
+    "5_verificada_apos_revogacao_via_a2a": {
+      "valida": false,
+      "ledger": {
+        "estado": "REVOGADA",
+        "hash_credencial": "0x9fbb672e0d7d190478353d66a0e8ad2ba4beabb5c656f0709cdf7981b242526b",
+        "revogada_em": 1794920288.0,
+        "conta_emissora": "0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73",
+        "ancorada_em": 1794920286.0,
+        "did_confere": true
+      },
+      "evento_registrado": {
+        "tx": "0xde150bb4a01ae20f418666b860071e180456d676d2c896f99426a9538be406ab",
+        "bloco": 14.0
+      },
+      "problemas": [
+        "revogada pelo emissor"
+      ],
+      "assinatura": {
+        "valida": true,
+        "emissor": "did:key:z6MkntGAF8q72gDiTYZUgnLjaoBACSCDp48wgCsVbbUNiwwi",
+        "motivo": "assinatura Ed25519 confere"
+      }
+    },
+    "6_adulterada_via_a2a": {
+      "valida": false,
+      "ledger": {
+        "estado": "INEXISTENTE",
+        "hash_credencial": "0xe770403ca09aba573db6ea6a39cc64085e02b04100ea4ad005ce2d806494f3e2",
+        "revogada_em": null,
+        "conta_emissora": null,
+        "ancorada_em": null,
+        "did_confere": null
+      },
+      "evento_registrado": null,
+      "problemas": [
+        "assinatura invalida",
+        "nao ancorada no ledger"
+      ],
+      "assinatura": {
+        "valida": false,
+        "emissor": "did:key:z6MkntGAF8q72gDiTYZUgnLjaoBACSCDp48wgCsVbbUNiwwi",
+        "motivo": "assinatura invalida (conteudo adulterado?)"
+      }
+    },
+    "7_trilha_de_auditoria_via_mcp": {
+      "hash_credencial": "0x9fbb672e0d7d190478353d66a0e8ad2ba4beabb5c656f0709cdf7981b242526b",
+      "estado": "REVOGADA",
+      "conta_emissora": "0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73",
+      "did_confere": true,
+      "ancorada_em": 1794920286,
+      "revogada_em": 1794920288,
+      "trilha": [
+        {
+          "bloco": 11,
+          "indice_log": 0,
+          "tx": "0x630a4b103bbed6d536b989579a0efd5c88de2821d8baf687bcf19ad5aeecb20d",
+          "tipo": "ANCORADA",
+          "conta": "0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73",
+          "quando": 1794920286
+        },
+        {
+          "bloco": 12,
+          "indice_log": 0,
+          "tx": "0x56f340d4b07e8210b82f643e911df2b0fb352c3abb6e1c2a69fd7ab3ece71a62",
+          "tipo": "EVENTO:VERIFICADA_OK",
+          "conta": "0x627306090abaB3A6e1400e9345bC60c78a8BEf57",
+          "quando": 1794920287
+        },
+        {
+          "bloco": 13,
+          "indice_log": 0,
+          "tx": "0xd864ac87aaa6907c7f9fa66bb575bc9cc60c91305d52da1765f7ed6f2c88a55a",
+          "tipo": "REVOGADA",
+          "conta": "0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73",
+          "quando": 1794920288,
+          "motivo": "matricula cancelada"
+        },
+        {
+          "bloco": 14,
+          "indice_log": 0,
+          "tx": "0xde150bb4a01ae20f418666b860071e180456d676d2c896f99426a9538be406ab",
+          "tipo": "EVENTO:VERIFICACAO_FALHOU:revogada pelo emissor",
+          "conta": "0x627306090abaB3A6e1400e9345bC60c78a8BEf57",
+          "quando": 1794920289
+        }
+      ]
+    }
+  },
+  "ataques": {
+    "a_intruso_tenta_revogar_simulacao": {
+      "hash_credencial": "0x74086792d57346f17221cf849665b1d95c265013a08e220b400b49df2984b94d",
+      "ok": false,
+      "enviada": false,
+      "motivo": "Execution reverted (somente o emissor pode revogar)"
+    },
+    "b_intruso_tenta_revogar_tx_enviada": {
+      "hash_credencial": "0x74086792d57346f17221cf849665b1d95c265013a08e220b400b49df2984b94d",
+      "ok": false,
+      "enviada": true,
+      "tx": "0xffa0baf6b98b5ea0f244548f5e6f1e1e652928d567cb583db461def118e0a25b",
+      "bloco": 16,
+      "gas_usado": 27267,
+      "preco_gas_wei": 0,
+      "custo_wei": 0,
+      "ms_ate_recibo": 989.71,
+      "conta": "0xf17f52151EbEF6C7334FAD080c5704D77216b732",
+      "motivo": "somente o emissor pode revogar"
+    },
+    "c_estado_apos_ataque": {
+      "hash_credencial": "0x74086792d57346f17221cf849665b1d95c265013a08e220b400b49df2984b94d",
+      "estado": "ATIVA",
+      "conta_emissora": "0xFE3B557E8Fb62b89F4916B721be55cEb828dBd73",
+      "did_confere": true,
+      "ancorada_em": 1794920290,
+      "revogada_em": null
+    },
+    "d_ancorar_duplicada": {
+      "hash_credencial": "0x74086792d57346f17221cf849665b1d95c265013a08e220b400b49df2984b94d",
+      "ok": false,
+      "enviada": false,
+      "motivo": "Execution reverted (credencial ja ancorada)"
+    },
+    "e_evento_em_credencial_inexistente": {
+      "hash_credencial": "0x902c95c57c68c7c18168eadd62577f9f3717432478b6d6c2d7be040d1a2b5025",
+      "ok": false,
+      "enviada": false,
+      "motivo": "Execution reverted (credencial nao ancorada)"
+    }
+  },
+  "desempenho": {
+    "ancoragens": 30,
+    "latencia_ms_envio_ate_recibo": {
+      "n": 30,
+      "media": 976.211,
+      "p50": 972.94,
+      "p95": 1026.2,
+      "p99": 1029.06,
+      "min": 877.78,
+      "max": 1029.06,
+      "desvio": 29.316
+    },
+    "gas_ancorar": 96718,
+    "gas_revogar": 33062,
+    "custo_total_wei": 0,
+    "saldo_emissor_antes_wei": 200000000000000000000,
+    "saldo_emissor_depois_wei": 200000000000000000000,
+    "saldo_inalterado": true,
+    "blocos_produzidos_no_periodo": 35,
+    "total_ancoradas_no_contrato": 32
+  },
+  "arquivo_implantacao": "blockchain/besu/rede/implantacao.json"
+}

@@ -1,0 +1,38 @@
+name: mcp-a2a-lab
+
+x-base: &base
+  build: .
+  image: mcp-a2a-lab:1.0
+  volumes:
+    # Chaves compartilhadas: o mesmo emissor did:key nos dois servicos, e o host
+    # consegue ler a chave publica do Agent Card para verificar a assinatura.
+    - ./.chaves:/app/.chaves
+  restart: unless-stopped
+
+services:
+  mcp:
+    <<: *base
+    command: ["python", "mcp_server/server.py", "--http", "--host", "0.0.0.0", "--port", "18001"]
+    ports: ["127.0.0.1:18001:18001"]
+    environment:
+      # Sem isto, em 0.0.0.0 o SDK desliga a protecao contra DNS rebinding (ver E4e)
+      LAB_MCP_HOSTS_PERMITIDOS: "localhost:*,127.0.0.1:*,mcp:*"
+      # LAB_MCP_TOKEN: "troque-me"   # descomente para exigir Bearer token
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:18001/saude')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  a2a:
+    <<: *base
+    command: ["python", "a2a_agent/agent.py", "--host", "0.0.0.0", "--port", "18002"]
+    ports: ["127.0.0.1:18002:18002"]
+    environment:
+      LAB_A2A_URL_PUBLICA: "http://localhost:18002/"
+      # LAB_A2A_TOKEN: "troque-me"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:18002/saude')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

@@ -1,0 +1,220 @@
+{
+  "contrato": "RegistroRastreabilidade",
+  "compilador": "solc 0.8.38+commit.1835d247.Emscripten.clang",
+  "evmVersion": "london",
+  "abi": [
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "hashCredencial",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "emissor",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "didEmissor",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "quando",
+          "type": "uint64"
+        }
+      ],
+      "name": "CredencialAncorada",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "hashCredencial",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "emissor",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "motivo",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "quando",
+          "type": "uint64"
+        }
+      ],
+      "name": "CredencialRevogada",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "hashCredencial",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "autor",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "tipo",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "quando",
+          "type": "uint64"
+        }
+      ],
+      "name": "EventoRastreio",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "hashCredencial",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "didEmissor",
+          "type": "bytes32"
+        }
+      ],
+      "name": "ancorar",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "hashCredencial",
+          "type": "bytes32"
+        }
+      ],
+      "name": "consultar",
+      "outputs": [
+        {
+          "internalType": "enum RegistroRastreabilidade.Estado",
+          "name": "estado",
+          "type": "uint8"
+        },
+        {
+          "internalType": "address",
+          "name": "emissor",
+          "type": "address"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "didEmissor",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "ancoradaEm",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint64",
+          "name": "revogadaEm",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "hashCredencial",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "tipo",
+          "type": "string"
+        }
+      ],
+      "name": "registrarEvento",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "hashCredencial",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "motivo",
+          "type": "string"
+        }
+      ],
+      "name": "revogar",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalAncoradas",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalEventos",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x6080604052348015600f57600080fd5b5061077e8061001f6000396000f3fe608060405234801561001057600080fd5b50600436106100625760003560e01c806313bcf6a5146100675780631b6063271461007c57806349ea2be6146100f157806367f2e02c146101045780638a065fa11461011b578063e6c559c114610124575b600080fd5b61007a6100753660046105b6565b610137565b005b6100d761008a366004610634565b600090815260208190526040902060028101548154600190920154600160801b820460ff16936001600160a01b0390931692909167ffffffffffffffff80821692600160401b9092041690565b6040516100e8959493929190610663565b60405180910390f35b61007a6100ff3660046106bc565b610212565b61010d60015481565b6040519081526020016100e8565b61010d60025481565b61007a6101323660046105b6565b6103ff565b600080848152602081905260409020600290810154600160801b900460ff16908111156101665761016661064d565b036101b25760405162461bcd60e51b815260206004820152601760248201527663726564656e6369616c206e616f20616e636f7261646160481b60448201526064015b60405180910390fd5b600280549060006101c2836106de565b9190505550336001600160a01b0316837fd4903d68db8b2dd5e89cb817ddab3fa3dd0fea59d4e33b50717efe03c73912b384844260405161020593929190610705565b60405180910390a3505050565b8161024c5760405162461bcd60e51b815260206004820152600a602482015269686173682076617a696f60b01b60448201526064016101a9565b600080838152602081905260409020600290810154600160801b900460ff169081111561027b5761027b61064d565b146102c15760405162461bcd60e51b815260206004820152601660248201527563726564656e6369616c206a6120616e636f7261646160501b60448201526064016101a9565b6040805160a0810182523381526020810183905267ffffffffffffffff42169181019190915260006060820152608081016001905260008381526020818152604091829020835181546001600160a01b039091166001600160a01b03199091161781559083015160018201559082015160028083018054606086015167ffffffffffffffff908116600160401b026fffffffffffffffffffffffffffffffff19909216941693909317929092178083556080850151929160ff60801b1990911690600160801b9084908111156103995761039961064d565b02179055505060018054915060006103b0836106de565b90915550506040805182815267ffffffffffffffff42166020820152339184917f6cfd5ada959d1f1296512a00e29e6b9b1b4af3df39c4816e9d4b43bf9fd14485910160405180910390a35050565b600083815260208190526040812090600282810154600160801b900460ff169081111561042e5761042e61064d565b036104755760405162461bcd60e51b815260206004820152601760248201527663726564656e6369616c206e616f20616e636f7261646160481b60448201526064016101a9565b6001600282810154600160801b900460ff16908111156104975761049761064d565b146104dd5760405162461bcd60e51b815260206004820152601660248201527563726564656e6369616c206a61207265766f6761646160501b60448201526064016101a9565b80546001600160a01b031633146105365760405162461bcd60e51b815260206004820152601e60248201527f736f6d656e7465206f20656d6973736f7220706f6465207265766f676172000060448201526064016101a9565b60028101805470ffffffffffffffffff00000000000000001916600160401b4267ffffffffffffffff81169190910291909117600160811b17909155604051339186917f5ebac5c40e5cc77c8726fd93548d82bfd83f4b7b07cdce972d9d65b18f2121cd916105a89188918891610705565b60405180910390a350505050565b6000806000604084860312156105cb57600080fd5b83359250602084013567ffffffffffffffff8111156105e957600080fd5b8401601f810186136105fa57600080fd5b803567ffffffffffffffff81111561061157600080fd5b86602082840101111561062357600080fd5b939660209190910195509293505050565b60006020828403121561064657600080fd5b5035919050565b634e487b7160e01b600052602160045260246000fd5b60a081016003871061068557634e487b7160e01b600052602160045260246000fd5b9581526001600160a01b03949094166020850152604084019290925267ffffffffffffffff90811660608401521660809091015290565b600080604083850312156106cf57600080fd5b50508035926020909101359150565b6000600182016106fe57634e487b7160e01b600052601160045260246000fd5b5060010190565b604081528260408201528284606083013760006060848301015260006060601f19601f860116830101905067ffffffffffffffff8316602083015294935050505056fea2646970667358221220cb294719c034b766281697a163946555170fbbb02d7b9ea40e619921ac0d5e7564736f6c63430008260033"
+}

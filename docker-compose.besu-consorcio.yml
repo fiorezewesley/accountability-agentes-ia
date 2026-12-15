@@ -1,0 +1,106 @@
+# Consorcio QBFT com N validadores, um por organizacao (artigo SBRC, fator n).
+#   n = 4 (tolera f = 1):  LAB_N_VALIDADORES=4 docker compose -f docker-compose.besu-consorcio.yml up -d
+#   n = 7 (tolera f = 2):  LAB_N_VALIDADORES=7 docker compose -f docker-compose.besu-consorcio.yml --profile n7 up -d
+# RPC do validador 1 em 127.0.0.1:18545 (mesma porta do no unico: rode um de cada vez).
+# Os demais em 18546..18551. Dados em blockchain/besu/consorcio-n4 ou consorcio-n7.
+#   parar: docker compose -f docker-compose.besu-consorcio.yml --profile n7 down
+name: mcp-a2a-lab-consorcio
+
+x-no: &no
+  image: ${BESU_IMAGE:-hyperledger/besu:26.10.2}
+  user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+  entrypoint: ["/bin/bash", "/config/no.sh"]
+  environment:
+    # Teto de heap por validador: 7 JVMs sem teto disputam a RAM do notebook
+    BESU_OPTS: ${BESU_OPTS:--Xmx1g}
+  volumes:
+    - ./blockchain/besu/consorcio/no.sh:/config/no.sh:ro
+    - ./blockchain/besu/consorcio-n${LAB_N_VALIDADORES:-4}:/rede
+  depends_on:
+    gerador:
+      condition: service_completed_successfully
+  healthcheck:
+    test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8545"]
+    interval: 3s
+    timeout: 2s
+    retries: 40
+  restart: unless-stopped
+
+services:
+  gerador:
+    image: ${BESU_IMAGE:-hyperledger/besu:26.10.2}
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    entrypoint: ["/bin/bash", "/config/gerar.sh"]
+    environment:
+      LAB_N_VALIDADORES: ${LAB_N_VALIDADORES:-4}
+    volumes:
+      - ./blockchain/besu/qbft-config.json:/config/qbft-config.json:ro
+      - ./blockchain/besu/consorcio/gerar.sh:/config/gerar.sh:ro
+      - ./blockchain/besu/consorcio-n${LAB_N_VALIDADORES:-4}:/rede
+    restart: "no"
+
+  besu1:
+    <<: *no
+    command: ["1"]
+    networks:
+      consorcio:
+        ipv4_address: 172.30.0.11
+    ports:
+      - "127.0.0.1:18545:8545"
+  besu2:
+    <<: *no
+    command: ["2"]
+    networks:
+      consorcio:
+        ipv4_address: 172.30.0.12
+    ports:
+      - "127.0.0.1:18546:8545"
+  besu3:
+    <<: *no
+    command: ["3"]
+    networks:
+      consorcio:
+        ipv4_address: 172.30.0.13
+    ports:
+      - "127.0.0.1:18547:8545"
+  besu4:
+    <<: *no
+    command: ["4"]
+    networks:
+      consorcio:
+        ipv4_address: 172.30.0.14
+    ports:
+      - "127.0.0.1:18548:8545"
+  besu5:
+    <<: *no
+    profiles: ["n7"]
+    command: ["5"]
+    networks:
+      consorcio:
+        ipv4_address: 172.30.0.15
+    ports:
+      - "127.0.0.1:18549:8545"
+  besu6:
+    <<: *no
+    profiles: ["n7"]
+    command: ["6"]
+    networks:
+      consorcio:
+        ipv4_address: 172.30.0.16
+    ports:
+      - "127.0.0.1:18550:8545"
+  besu7:
+    <<: *no
+    profiles: ["n7"]
+    command: ["7"]
+    networks:
+      consorcio:
+        ipv4_address: 172.30.0.17
+    ports:
+      - "127.0.0.1:18551:8545"
+
+networks:
+  consorcio:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

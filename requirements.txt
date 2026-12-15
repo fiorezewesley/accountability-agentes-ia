@@ -1,0 +1,7 @@
+# Dependencias dos servicos (usadas tambem pela imagem Docker)
+mcp==2.3.0
+a2a-sdk[http-server]==1.3.1
+uvicorn==0.54.0
+cryptography==50.0.2
+PyJWT==2.15.1
+web3==8.0.0

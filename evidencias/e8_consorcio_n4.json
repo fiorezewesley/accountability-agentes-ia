@@ -1,0 +1,161 @@
+{
+  "n_validadores": 4,
+  "subida": {
+    "validadores": [
+      "0x373b776a0cde0ab0e8cda06fbc6aec2e28a537a0",
+      "0x5a04e76090ab2656faebba8afcc7ead1ad40d243",
+      "0x8c5d79a4069918f69cea2a58eac2077adae5aa19",
+      "0xbe7a0b29d52b45e2b60991ce69d742134e08fcc1"
+    ],
+    "pares_do_no1": 3,
+    "segundos_ate_produzir_blocos": 17.6
+  },
+  "e7_resumo": {
+    "q1": {
+      "por_ameaca": {
+        "A1": {
+          "tentativas": 15,
+          "detectadas": 15,
+          "registradas_em_bloco": 15,
+          "taxa_deteccao": 1.0
+        },
+        "A2": {
+          "tentativas": 20,
+          "detectadas": 20,
+          "registradas_em_bloco": 20,
+          "taxa_deteccao": 1.0
+        },
+        "A3": {
+          "tentativas": 10,
+          "detectadas": 10,
+          "registradas_em_bloco": 0,
+          "taxa_deteccao": 1.0
+        },
+        "A4": {
+          "tentativas": 20,
+          "detectadas": 20,
+          "registradas_em_bloco": 15,
+          "taxa_deteccao": 1.0
+        },
+        "A5": {
+          "tentativas": 10,
+          "detectadas": 10,
+          "registradas_em_bloco": 10,
+          "taxa_deteccao": 1.0
+        }
+      },
+      "falsos_positivos": 0,
+      "execucoes_benignas": 5
+    },
+    "acuracia_atribuicao": 1.0,
+    "tempo_ate_recibo_ms": {
+      "registrarAgente": {
+        "n": 85,
+        "media": 981.411,
+        "p50": 983.02,
+        "p95": 1019.29,
+        "p99": 1029.6,
+        "min": 933.8,
+        "max": 1032.71,
+        "desvio": 23.952
+      },
+      "registrarDelegacao": {
+        "n": 85,
+        "media": 984.331,
+        "p50": 987.04,
+        "p95": 1019.34,
+        "p99": 1037.58,
+        "min": 923.01,
+        "max": 1046.29,
+        "desvio": 26.093
+      },
+      "registrarIntencao": {
+        "n": 30,
+        "media": 993.581,
+        "p50": 967.65,
+        "p95": 1026.09,
+        "p99": 1420.02,
+        "min": 944.99,
+        "max": 1420.02,
+        "desvio": 82.408
+      },
+      "registrarResultado": {
+        "n": 15,
+        "media": 979.482,
+        "p50": 972.1,
+        "p95": 1017.89,
+        "p99": 1018.37,
+        "min": 938.6,
+        "max": 1018.37,
+        "desvio": 25.062
+      },
+      "revogar": {
+        "n": 5,
+        "media": 987.946,
+        "p50": 990.44,
+        "p95": 1004.32,
+        "p99": 1004.32,
+        "min": 969.95,
+        "max": 1004.32,
+        "desvio": 13.539
+      }
+    },
+    "segundos_por_bloco": 1.0
+  },
+  "tolerancia": {
+    "n": 4,
+    "f": 1,
+    "normal": {
+      "altura_inicio": 322,
+      "altura_fim": 337,
+      "blocos": 15,
+      "janela_s": 15
+    },
+    "com_f_parados": {
+      "parados": [
+        "besu4"
+      ],
+      "altura_inicio": 338,
+      "altura_fim": 344,
+      "blocos": 6,
+      "janela_s": 15,
+      "acao": {
+        "ok": true,
+        "ms_ate_recibo": 5032.91,
+        "bloco": 348,
+        "org_c": "0x1cb5cfca04"
+      }
+    },
+    "com_f_mais_1_parados": {
+      "parados": [
+        "besu4",
+        "besu3"
+      ],
+      "altura_inicio": 348,
+      "altura_fim": 348,
+      "blocos": 0,
+      "janela_s": 15
+    },
+    "retomada": {
+      "retomou": true,
+      "segundos_ate_retomar": 32.3
+    },
+    "religados": {
+      "altura_inicio": 349,
+      "altura_fim": 364,
+      "blocos": 15,
+      "janela_s": 15
+    },
+    "sem_bifurcacao": {
+      "altura_comparada": 367,
+      "hashes_distintos": 1,
+      "mesma_cadeia": true,
+      "hashes": {
+        "besu1": "0x1259f17b69eb2c7f184633100b7174552b0753dedabdaedfce94756abe80c196",
+        "besu2": "0x1259f17b69eb2c7f184633100b7174552b0753dedabdaedfce94756abe80c196",
+        "besu3": "0x1259f17b69eb2c7f184633100b7174552b0753dedabdaedfce94756abe80c196",
+        "besu4": "0x1259f17b69eb2c7f184633100b7174552b0753dedabdaedfce94756abe80c196"
+      }
+    }
+  }
+}

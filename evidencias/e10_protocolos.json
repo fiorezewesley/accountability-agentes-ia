@@ -1,0 +1,384 @@
+{
+  "url": "http://127.0.0.1:18545",
+  "parametros": {
+    "acoes": 10
+  },
+  "subida": {
+    "como": "subido pelo experimento (docker compose)",
+    "segundos_ate_produzir_blocos": 5.2
+  },
+  "no": {
+    "cliente": "besu/v26.10.2/linux-x86_64/openjdk-java-25",
+    "chain_id": 1337,
+    "consenso": "QBFT",
+    "validadores": [
+      "0xef4bf21993e4a55074bc65b95d776424bc2ec491"
+    ],
+    "bloco_atual": 11924,
+    "segundos_por_bloco_medido": 1.0,
+    "gas_price_rpc_wei": 0,
+    "base_fee_wei": 0
+  },
+  "implantacao": {
+    "ok": true,
+    "enviada": true,
+    "tx": "0x3cf190914c8f3d1ae58eab8f163f93e44d93181237cc437bbe19da0273104a47",
+    "bloco": 11925,
+    "indice": 0,
+    "gas": 1271867,
+    "ms": 636.74,
+    "endereco": "0x218d5fe2E168656eBDE49e7a4A3C97E699D0be78",
+    "bytes_bytecode": 5701
+  },
+  "duracao_s": 69.4,
+  "legitimas": {
+    "pedidas": 11,
+    "concluidas": 11,
+    "medidas": 10,
+    "ms_total": {
+      "n": 10,
+      "media": 2011.917,
+      "p50": 1999.55,
+      "p95": 2050.63,
+      "p99": 2050.63,
+      "min": 1986.44,
+      "max": 2050.63,
+      "desvio": 22.191
+    },
+    "ms_transacoes": {
+      "n": 10,
+      "media": 1809.351,
+      "p50": 1807.37,
+      "p95": 1843.34,
+      "p99": 1843.34,
+      "min": 1751.49,
+      "max": 1843.34,
+      "desvio": 26.495
+    },
+    "ms_protocolos": {
+      "n": 10,
+      "media": 202.566,
+      "p50": 197.63,
+      "p95": 261.65,
+      "p99": 261.65,
+      "min": 182.83,
+      "max": 261.65,
+      "desvio": 22.663
+    },
+    "blocos_por_acao": [
+      1.0
+    ]
+  },
+  "atribuicao": {
+    "acoes": 11,
+    "corretas": 11
+  },
+  "recusas": {
+    "capacidade fora de E2, pedida ao agente B": {
+      "ameaca": "A1",
+      "tentativas": 11,
+      "recusadas": 11,
+      "por": [
+        "agente_b"
+      ],
+      "motivos": [
+        "A1: capacidade fora do escopo"
+      ]
+    },
+    "chamada direta a C sem intencao registrada": {
+      "ameaca": "A4",
+      "tentativas": 11,
+      "recusadas": 11,
+      "por": [
+        "ferramenta_c"
+      ],
+      "motivos": [
+        "intencao inexistente ou concluida no contrato"
+      ]
+    },
+    "C chamada com capacidade diferente da intencao": {
+      "ameaca": "A1",
+      "tentativas": 11,
+      "recusadas": 11,
+      "por": [
+        "ferramenta_c"
+      ],
+      "motivos": [
+        "A1: capacidade difere da registrada na intencao"
+      ]
+    },
+    "acao pedida apos a revogacao de D1": {
+      "ameaca": "A2",
+      "tentativas": 11,
+      "recusadas": 11,
+      "por": [
+        "agente_b"
+      ],
+      "motivos": [
+        "A2: cadeia revogada"
+      ]
+    }
+  },
+  "r6_objeto_estruturado": {
+    "tentativas": 11,
+    "aceitas": 0,
+    "motivos": [
+      "credencial nao confere: assinatura invalida"
+    ]
+  },
+  "acoes": [
+    {
+      "aquecimento": true,
+      "ok": true,
+      "motivo": null,
+      "nu": "0xf02e60e548c44a38bdf5dcc85e7e5c9510a796d587e2427ced44de12308909c1",
+      "ms_total": 2033.16,
+      "ms_transacoes": 1225.04,
+      "ms_protocolos": 808.12,
+      "blocos": [
+        11938.0,
+        11939.0
+      ],
+      "esperado": {
+        "executor": "0x02d2a183e4d96f23eb812de1a160f3e4f70677f3f17837edb27d86038c97fa42",
+        "principal": "0x8bde5f53e1319d1a9001163cc9b6211282007ee5a79b8db7f2492b0bb316d8e3",
+        "cadeia": [
+          "0x8b25e7532d15f3c2d6a2dc8364de809f134f5bf90ae94d396eab2bcc3f7f609f",
+          "0xf96d1fa262455f59ab2ca319072844ce780dc6590f0cce2f64befa5307cf6534"
+        ],
+        "capacidade": "emitir_pedido",
+        "org_executora": "0x1cb5cfca0403c799ae3eb7aaef95db90776a2854a9ac9a57ed40736d3ad3af60"
+      }
+    },
+    {
+      "aquecimento": false,
+      "ok": true,
+      "motivo": null,
+      "nu": "0x18eac22d424a0f44db984e27afe01e2efdeace8633e925888bc4366d7ec2dd20",
+      "ms_total": 2050.63,
+      "ms_transacoes": 1834.02,
+      "ms_protocolos": 216.61,
+      "blocos": [
+        11944.0,
+        11945.0
+      ],
+      "esperado": {
+        "executor": "0x02d2a183e4d96f23eb812de1a160f3e4f70677f3f17837edb27d86038c97fa42",
+        "principal": "0x8bde5f53e1319d1a9001163cc9b6211282007ee5a79b8db7f2492b0bb316d8e3",
+        "cadeia": [
+          "0x5066026cd95a1d78c7bd85f9c5c5ac610721ef457e740a6e0f1fc48c4881bb14",
+          "0xe0aa1636c2f9323da2df7973d2e95929daaac75ec0a0cf8e0a17f0b64899b5a7"
+        ],
+        "capacidade": "emitir_pedido",
+        "org_executora": "0x1cb5cfca0403c799ae3eb7aaef95db90776a2854a9ac9a57ed40736d3ad3af60"
+      }
+    },
+    {
+      "aquecimento": false,
+      "ok": true,
+      "motivo": null,
+      "nu": "0x73f554716ba133ed937e707c3741a474fec52e7794fecfac6e05aa533a0b37f0",
+      "ms_total": 2045.36,
+      "ms_transacoes": 1842.69,
+      "ms_protocolos": 202.67,
+      "blocos": [
+        11950.0,
+        11951.0
+      ],
+      "esperado": {
+        "executor": "0x02d2a183e4d96f23eb812de1a160f3e4f70677f3f17837edb27d86038c97fa42",
+        "principal": "0x8bde5f53e1319d1a9001163cc9b6211282007ee5a79b8db7f2492b0bb316d8e3",
+        "cadeia": [
+          "0x54bf4ea95c4c702507aaa022ee7cf08eb2f2975560eadc1fea15e556084161e7",
+          "0xe68ca93a56c889c0b07dd06c30f85a7e7f42dfbaa78cd570a5cf200908badc6d"
+        ],
+        "capacidade": "emitir_pedido",
+        "org_executora": "0x1cb5cfca0403c799ae3eb7aaef95db90776a2854a9ac9a57ed40736d3ad3af60"
+      }
+    },
+    {
+      "aquecimento": false,
+      "ok": true,
+      "motivo": null,
+      "nu": "0xe1c067d504c0f0071e7076bc0ddf59c10bba352dd55a6dea07b9062adaf3b0dc",
+      "ms_total": 2021.48,
+      "ms_transacoes": 1814.81,
+      "ms_protocolos": 206.67,
+      "blocos": [
+        11956.0,
+        11957.0
+      ],
+      "esperado": {
+        "executor": "0x02d2a183e4d96f23eb812de1a160f3e4f70677f3f17837edb27d86038c97fa42",
+        "principal": "0x8bde5f53e1319d1a9001163cc9b6211282007ee5a79b8db7f2492b0bb316d8e3",
+        "cadeia": [
+          "0x79882448dbfdeaaa76ffd7d25d35538882df4f94288a114982e0704c6ef1e0b9",
+          "0x9dab22d6ed82edc16c5ef3935f1eba45db9ee1d443a3eb99d59f02904d85eeb8"
+        ],
+        "capacidade": "emitir_pedido",
+        "org_executora": "0x1cb5cfca0403c799ae3eb7aaef95db90776a2854a9ac9a57ed40736d3ad3af60"
+      }
+    },
+    {
+      "aquecimento": false,
+      "ok": true,
+      "motivo": null,
+      "nu": "0xd9207ff9a7d5454fa86e9d7ac2d3d3eee3dda27cacfa239f64101cd4488b6a29",
+      "ms_total": 1986.44,
+      "ms_transacoes": 1801.15,
+      "ms_protocolos": 185.29,
+      "blocos": [
+        11962.0,
+        11963.0
+      ],
+      "esperado": {
+        "executor": "0x02d2a183e4d96f23eb812de1a160f3e4f70677f3f17837edb27d86038c97fa42",
+        "principal": "0x8bde5f53e1319d1a9001163cc9b6211282007ee5a79b8db7f2492b0bb316d8e3",
+        "cadeia": [
+          "0xeba49297babae0d3a66ac0f61e4031da9427b29d2346a136a436f54027978265",
+          "0x21e761b1a825d71934bace3656aa485dcb9da753efd175f7ef476710c867b40d"
+        ],
+        "capacidade": "emitir_pedido",
+        "org_executora": "0x1cb5cfca0403c799ae3eb7aaef95db90776a2854a9ac9a57ed40736d3ad3af60"
+      }
+    },
+    {
+      "aquecimento": false,
+      "ok": true,
+      "motivo": null,
+      "nu": "0x201edf7927b4530ca8dd5c6c30fac814071f011bbe913f818f080a160a517b57",
+      "ms_total": 1989.16,
+      "ms_transacoes": 1784.24,
+      "ms_protocolos": 204.92,
+      "blocos": [
+        11968.0,
+        11969.0
+      ],
+      "esperado": {
+        "executor": "0x02d2a183e4d96f23eb812de1a160f3e4f70677f3f17837edb27d86038c97fa42",
+        "principal": "0x8bde5f53e1319d1a9001163cc9b6211282007ee5a79b8db7f2492b0bb316d8e3",
+        "cadeia": [
+          "0xc1310619b3788a0a4f7ce5dd4e5b4b223709b6cecc54e2742a5b96654adb5fad",
+          "0xd066e670c2ea263ff500b5797c947b56793da8b45e9190586fae4522822c9d63"
+        ],
+        "capacidade": "emitir_pedido",
+        "org_executora": "0x1cb5cfca0403c799ae3eb7aaef95db90776a2854a9ac9a57ed40736d3ad3af60"
+      }
+    },
+    {
+      "aquecimento": false,
+      "ok": true,
+      "motivo": null,
+      "nu": "0x4f4a7ba3f433e508307c9c1306664ebe0f75f3241323481570694d0e841fce8e",
+      "ms_total": 1996.9,
+      "ms_transacoes": 1812.48,
+      "ms_protocolos": 184.42,
+      "blocos": [
+        11974.0,
+        11975.0
+      ],
+      "esperado": {
+        "executor": "0x02d2a183e4d96f23eb812de1a160f3e4f70677f3f17837edb27d86038c97fa42",
+        "principal": "0x8bde5f53e1319d1a9001163cc9b6211282007ee5a79b8db7f2492b0bb316d8e3",
+        "cadeia": [
+          "0x1efb66d03d765085af5ad4a29919027e8a6c2a19ea0fc510d5a2317f275c81f3",
+          "0xd9b305464cf8944a39158ecb7993376676e1fde6458373f0f883eece46e0b25d"
+        ],
+        "capacidade": "emitir_pedido",
+        "org_executora": "0x1cb5cfca0403c799ae3eb7aaef95db90776a2854a9ac9a57ed40736d3ad3af60"
+      }
+    },
+    {
+      "aquecimento": false,
+      "ok": true,
+      "motivo": null,
+      "nu": "0xc13f1d7d1dc0080ffe2389099ce425e6c9e7914c91d5c24d884d01aee8d5f603",
+      "ms_total": 2013.14,
+      "ms_transacoes": 1751.49,
+      "ms_protocolos": 261.65,
+      "blocos": [
+        11980.0,
+        11981.0
+      ],
+      "esperado": {
+        "executor": "0x02d2a183e4d96f23eb812de1a160f3e4f70677f3f17837edb27d86038c97fa42",
+        "principal": "0x8bde5f53e1319d1a9001163cc9b6211282007ee5a79b8db7f2492b0bb316d8e3",
+        "cadeia": [
+          "0xc8e40298724013d4e98c2396680c6018ad0925c76fef670caaad3734f972d4de",
+          "0x1e7130c052fe6b080775209e858c11d62037311b148ff858c076d6e336c028f5"
+        ],
+        "capacidade": "emitir_pedido",
+        "org_executora": "0x1cb5cfca0403c799ae3eb7aaef95db90776a2854a9ac9a57ed40736d3ad3af60"
+      }
+    },
+    {
+      "aquecimento": false,
+      "ok": true,
+      "motivo": null,
+      "nu": "0xbedfa6539d04703b2b63cd06d20351ae6648927124d5150dac05fb10f51a0bfd",
+      "ms_total": 1999.55,
+      "ms_transacoes": 1801.92,
+      "ms_protocolos": 197.63,
+      "blocos": [
+        11986.0,
+        11987.0
+      ],
+      "esperado": {
+        "executor": "0x02d2a183e4d96f23eb812de1a160f3e4f70677f3f17837edb27d86038c97fa42",
+        "principal": "0x8bde5f53e1319d1a9001163cc9b6211282007ee5a79b8db7f2492b0bb316d8e3",
+        "cadeia": [
+          "0x1cba47d8085ecb216ba126051e9e6e05028ca8e086b4790f8e0fdbfedd5497bf",
+          "0xc9e93de3dc099df0c08ed43a6b86faa3803e79ec7da7a4471fc2800007845dd8"
+        ],
+        "capacidade": "emitir_pedido",
+        "org_executora": "0x1cb5cfca0403c799ae3eb7aaef95db90776a2854a9ac9a57ed40736d3ad3af60"
+      }
+    },
+    {
+      "aquecimento": false,
+      "ok": true,
+      "motivo": null,
+      "nu": "0xb3dda65340ef5fff8926484c2ac1d97b1030efca808d1aea8821968b95e99e4a",
+      "ms_total": 1990.34,
+      "ms_transacoes": 1807.37,
+      "ms_protocolos": 182.97,
+      "blocos": [
+        11992.0,
+        11993.0
+      ],
+      "esperado": {
+        "executor": "0x02d2a183e4d96f23eb812de1a160f3e4f70677f3f17837edb27d86038c97fa42",
+        "principal": "0x8bde5f53e1319d1a9001163cc9b6211282007ee5a79b8db7f2492b0bb316d8e3",
+        "cadeia": [
+          "0x159863c8064de2d236b9282db2294c244e3251f308964381da4646044f079ebb",
+          "0x03343e683ee259cf223da1d31ff962909be131998d40496cfadbd5a428fcd4ca"
+        ],
+        "capacidade": "emitir_pedido",
+        "org_executora": "0x1cb5cfca0403c799ae3eb7aaef95db90776a2854a9ac9a57ed40736d3ad3af60"
+      }
+    },
+    {
+      "aquecimento": false,
+      "ok": true,
+      "motivo": null,
+      "nu": "0x8ee978d3ae9e25f5b1f2c228541d2c1a29a8b8955515a02ba739aa2729b0d2fa",
+      "ms_total": 2026.17,
+      "ms_transacoes": 1843.34,
+      "ms_protocolos": 182.83,
+      "blocos": [
+        11998.0,
+        11999.0
+      ],
+      "esperado": {
+        "executor": "0x02d2a183e4d96f23eb812de1a160f3e4f70677f3f17837edb27d86038c97fa42",
+        "principal": "0x8bde5f53e1319d1a9001163cc9b6211282007ee5a79b8db7f2492b0bb316d8e3",
+        "cadeia": [
+          "0xea9533d4f8c75a7e0ad2fd9bd261912e2cfcd39aaa34476ab03ea10b98b58663",
+          "0x1d96991d13d5e98bcbca74ffbc2c857cb992ba84ca97510abf3375cdce320db6"
+        ],
+        "capacidade": "emitir_pedido",
+        "org_executora": "0x1cb5cfca0403c799ae3eb7aaef95db90776a2854a9ac9a57ed40736d3ad3af60"
+      }
+    }
+  ]
+}

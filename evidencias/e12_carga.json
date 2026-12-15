@@ -1,0 +1,557 @@
+{
+  "parametros": {
+    "taxas": [
+      1.0,
+      5.0,
+      10.0,
+      20.0,
+      50.0
+    ],
+    "duracao_s": 20.0,
+    "rtts_ms": [
+      0,
+      50,
+      200
+    ],
+    "n_validadores": 4
+  },
+  "verificacao_netem": {
+    "rtt_configurado_ms": 50,
+    "rtt_medido_ms": 50.463
+  },
+  "implantacao": {
+    "endereco": "0x5EB5888938e3fE7b334b1838B19C1e828c5148aA",
+    "bloco": 1544
+  },
+  "atraso": [
+    {
+      "rtt_configurado_ms": 0,
+      "rtt_medido_ms": 0.115
+    },
+    {
+      "rtt_configurado_ms": 50,
+      "rtt_medido_ms": 50.406
+    },
+    {
+      "rtt_configurado_ms": 200,
+      "rtt_medido_ms": 200.312
+    }
+  ],
+  "niveis": [
+    {
+      "arquitetura": "B1",
+      "rtt_ms": 0,
+      "taxa_alvo": 1.0,
+      "acoes": 20,
+      "concluidas": 20,
+      "falhas": 0,
+      "vazao_acoes_s": 1.0,
+      "latencia_ms": {
+        "n": 20,
+        "media": 21.688,
+        "p50": 19.59,
+        "p95": 33.48,
+        "p99": 49.53,
+        "min": 16.91,
+        "max": 49.53,
+        "desvio": 7.248
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "B1",
+      "rtt_ms": 0,
+      "taxa_alvo": 5.0,
+      "acoes": 100,
+      "concluidas": 100,
+      "falhas": 0,
+      "vazao_acoes_s": 5.0,
+      "latencia_ms": {
+        "n": 100,
+        "media": 20.187,
+        "p50": 18.71,
+        "p95": 26.95,
+        "p99": 32.81,
+        "min": 10.87,
+        "max": 43.1,
+        "desvio": 4.43
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "B1",
+      "rtt_ms": 0,
+      "taxa_alvo": 10.0,
+      "acoes": 200,
+      "concluidas": 200,
+      "falhas": 0,
+      "vazao_acoes_s": 10.01,
+      "latencia_ms": {
+        "n": 200,
+        "media": 13.165,
+        "p50": 12.79,
+        "p95": 18.44,
+        "p99": 22.32,
+        "min": 7.8,
+        "max": 42.79,
+        "desvio": 3.527
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "B1",
+      "rtt_ms": 0,
+      "taxa_alvo": 20.0,
+      "acoes": 400,
+      "concluidas": 400,
+      "falhas": 0,
+      "vazao_acoes_s": 20.07,
+      "latencia_ms": {
+        "n": 400,
+        "media": 12.812,
+        "p50": 11.81,
+        "p95": 18.36,
+        "p99": 22.19,
+        "min": 7.93,
+        "max": 91.64,
+        "desvio": 5.376
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "B1",
+      "rtt_ms": 0,
+      "taxa_alvo": 50.0,
+      "acoes": 1000,
+      "concluidas": 1000,
+      "falhas": 0,
+      "vazao_acoes_s": 50.17,
+      "latencia_ms": {
+        "n": 1000,
+        "media": 12.806,
+        "p50": 11.86,
+        "p95": 17.27,
+        "p99": 24.26,
+        "min": 7.06,
+        "max": 135.13,
+        "desvio": 7.564
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "B2",
+      "rtt_ms": 0,
+      "taxa_alvo": 1.0,
+      "acoes": 20,
+      "concluidas": 20,
+      "falhas": 0,
+      "vazao_acoes_s": 1.0,
+      "latencia_ms": {
+        "n": 20,
+        "media": 22.848,
+        "p50": 18.84,
+        "p95": 37.24,
+        "p99": 68.87,
+        "min": 17.51,
+        "max": 68.87,
+        "desvio": 11.516
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "B2",
+      "rtt_ms": 0,
+      "taxa_alvo": 5.0,
+      "acoes": 100,
+      "concluidas": 100,
+      "falhas": 0,
+      "vazao_acoes_s": 5.01,
+      "latencia_ms": {
+        "n": 100,
+        "media": 19.55,
+        "p50": 18.1,
+        "p95": 25.8,
+        "p99": 32.63,
+        "min": 14.11,
+        "max": 49.01,
+        "desvio": 4.516
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "B2",
+      "rtt_ms": 0,
+      "taxa_alvo": 10.0,
+      "acoes": 200,
+      "concluidas": 200,
+      "falhas": 0,
+      "vazao_acoes_s": 10.01,
+      "latencia_ms": {
+        "n": 200,
+        "media": 18.524,
+        "p50": 17.19,
+        "p95": 26.34,
+        "p99": 33.96,
+        "min": 10.49,
+        "max": 43.95,
+        "desvio": 4.302
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "B2",
+      "rtt_ms": 0,
+      "taxa_alvo": 20.0,
+      "acoes": 400,
+      "concluidas": 400,
+      "falhas": 0,
+      "vazao_acoes_s": 20.08,
+      "latencia_ms": {
+        "n": 400,
+        "media": 18.265,
+        "p50": 17.05,
+        "p95": 24.15,
+        "p99": 31.92,
+        "min": 9.57,
+        "max": 99.7,
+        "desvio": 5.622
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "B2",
+      "rtt_ms": 0,
+      "taxa_alvo": 50.0,
+      "acoes": 1000,
+      "concluidas": 1000,
+      "falhas": 0,
+      "vazao_acoes_s": 38.32,
+      "latencia_ms": {
+        "n": 1000,
+        "media": 3081.087,
+        "p50": 783.75,
+        "p95": 11017.48,
+        "p99": 12592.9,
+        "min": 10.45,
+        "max": 13533.07,
+        "desvio": 3942.123
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 0,
+      "rtt_medido_ms": 0.115,
+      "taxa_alvo": 1.0,
+      "acoes": 20,
+      "concluidas": 20,
+      "falhas": 0,
+      "vazao_acoes_s": 1.0,
+      "latencia_ms": {
+        "n": 20,
+        "media": 1851.935,
+        "p50": 1855.98,
+        "p95": 1908.1,
+        "p99": 1909.97,
+        "min": 1775.32,
+        "max": 1909.97,
+        "desvio": 37.277
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 0,
+      "rtt_medido_ms": 0.115,
+      "taxa_alvo": 5.0,
+      "acoes": 100,
+      "concluidas": 100,
+      "falhas": 0,
+      "vazao_acoes_s": 4.97,
+      "latencia_ms": {
+        "n": 100,
+        "media": 1769.388,
+        "p50": 1772.16,
+        "p95": 2193.23,
+        "p99": 2210.86,
+        "min": 1313.97,
+        "max": 2231.75,
+        "desvio": 279.851
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 0,
+      "rtt_medido_ms": 0.115,
+      "taxa_alvo": 10.0,
+      "acoes": 200,
+      "concluidas": 200,
+      "falhas": 0,
+      "vazao_acoes_s": 9.99,
+      "latencia_ms": {
+        "n": 200,
+        "media": 1725.528,
+        "p50": 1719.25,
+        "p95": 2174.61,
+        "p99": 2202.42,
+        "min": 1197.7,
+        "max": 2232.18,
+        "desvio": 282.499
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 0,
+      "rtt_medido_ms": 0.115,
+      "taxa_alvo": 20.0,
+      "acoes": 400,
+      "concluidas": 400,
+      "falhas": 0,
+      "vazao_acoes_s": 20.02,
+      "latencia_ms": {
+        "n": 400,
+        "media": 2005.199,
+        "p50": 2005.41,
+        "p95": 2639.51,
+        "p99": 2884.53,
+        "min": 1310.03,
+        "max": 3011.94,
+        "desvio": 348.533
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 0,
+      "rtt_medido_ms": 0.115,
+      "taxa_alvo": 50.0,
+      "acoes": 1000,
+      "concluidas": 1000,
+      "falhas": 0,
+      "vazao_acoes_s": 22.26,
+      "latencia_ms": {
+        "n": 1000,
+        "media": 15052.858,
+        "p50": 15276.44,
+        "p95": 25851.37,
+        "p99": 26551.48,
+        "min": 1403.25,
+        "max": 26766.58,
+        "desvio": 7107.916
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 50,
+      "rtt_medido_ms": 50.406,
+      "taxa_alvo": 1.0,
+      "acoes": 20,
+      "concluidas": 20,
+      "falhas": 0,
+      "vazao_acoes_s": 1.0,
+      "latencia_ms": {
+        "n": 20,
+        "media": 1326.259,
+        "p50": 1330.1,
+        "p95": 1370.29,
+        "p99": 1374.1,
+        "min": 1275.23,
+        "max": 1374.1,
+        "desvio": 29.861
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 50,
+      "rtt_medido_ms": 50.406,
+      "taxa_alvo": 5.0,
+      "acoes": 100,
+      "concluidas": 100,
+      "falhas": 0,
+      "vazao_acoes_s": 4.95,
+      "latencia_ms": {
+        "n": 100,
+        "media": 1713.297,
+        "p50": 1695.34,
+        "p95": 2114.52,
+        "p99": 2173.87,
+        "min": 1258.64,
+        "max": 2268.26,
+        "desvio": 284.8
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 50,
+      "rtt_medido_ms": 50.406,
+      "taxa_alvo": 10.0,
+      "acoes": 200,
+      "concluidas": 200,
+      "falhas": 0,
+      "vazao_acoes_s": 9.91,
+      "latencia_ms": {
+        "n": 200,
+        "media": 1798.393,
+        "p50": 1784.85,
+        "p95": 2251.96,
+        "p99": 2298.45,
+        "min": 1266.03,
+        "max": 2365.94,
+        "desvio": 287.673
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 50,
+      "rtt_medido_ms": 50.406,
+      "taxa_alvo": 20.0,
+      "acoes": 400,
+      "concluidas": 400,
+      "falhas": 0,
+      "vazao_acoes_s": 20.0,
+      "latencia_ms": {
+        "n": 400,
+        "media": 1934.163,
+        "p50": 1918.16,
+        "p95": 2378.68,
+        "p99": 2792.13,
+        "min": 1354.23,
+        "max": 2996.62,
+        "desvio": 307.654
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 50,
+      "rtt_medido_ms": 50.406,
+      "taxa_alvo": 50.0,
+      "acoes": 1000,
+      "concluidas": 1000,
+      "falhas": 0,
+      "vazao_acoes_s": 23.81,
+      "latencia_ms": {
+        "n": 1000,
+        "media": 14071.446,
+        "p50": 14481.01,
+        "p95": 23397.95,
+        "p99": 23836.78,
+        "min": 1470.0,
+        "max": 24164.81,
+        "desvio": 6342.536
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 200,
+      "rtt_medido_ms": 200.312,
+      "taxa_alvo": 1.0,
+      "acoes": 20,
+      "concluidas": 20,
+      "falhas": 0,
+      "vazao_acoes_s": 1.0,
+      "latencia_ms": {
+        "n": 20,
+        "media": 2427.141,
+        "p50": 2377.87,
+        "p95": 2424.07,
+        "p99": 3381.77,
+        "min": 2320.6,
+        "max": 3381.77,
+        "desvio": 220.924
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 200,
+      "rtt_medido_ms": 200.312,
+      "taxa_alvo": 5.0,
+      "acoes": 100,
+      "concluidas": 100,
+      "falhas": 0,
+      "vazao_acoes_s": 5.19,
+      "latencia_ms": {
+        "n": 100,
+        "media": 2192.523,
+        "p50": 2133.59,
+        "p95": 2922.54,
+        "p99": 3310.63,
+        "min": 1491.62,
+        "max": 3930.62,
+        "desvio": 419.754
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 200,
+      "rtt_medido_ms": 200.312,
+      "taxa_alvo": 10.0,
+      "acoes": 200,
+      "concluidas": 200,
+      "falhas": 0,
+      "vazao_acoes_s": 10.5,
+      "latencia_ms": {
+        "n": 200,
+        "media": 2271.494,
+        "p50": 2215.62,
+        "p95": 3151.66,
+        "p99": 3478.04,
+        "min": 1478.89,
+        "max": 3601.74,
+        "desvio": 447.548
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 200,
+      "rtt_medido_ms": 200.312,
+      "taxa_alvo": 20.0,
+      "acoes": 400,
+      "concluidas": 400,
+      "falhas": 0,
+      "vazao_acoes_s": 18.97,
+      "latencia_ms": {
+        "n": 400,
+        "media": 2891.725,
+        "p50": 2887.7,
+        "p95": 3679.0,
+        "p99": 3859.68,
+        "min": 1469.81,
+        "max": 4287.12,
+        "desvio": 480.365
+      },
+      "motivos_falha": []
+    },
+    {
+      "arquitetura": "P",
+      "rtt_ms": 200,
+      "rtt_medido_ms": 200.312,
+      "taxa_alvo": 50.0,
+      "acoes": 1000,
+      "concluidas": 1000,
+      "falhas": 0,
+      "vazao_acoes_s": 37.39,
+      "latencia_ms": {
+        "n": 1000,
+        "media": 8589.72,
+        "p50": 9203.88,
+        "p95": 10171.28,
+        "p99": 10437.09,
+        "min": 2499.43,
+        "max": 10662.41,
+        "desvio": 1771.663
+      },
+      "motivos_falha": []
+    }
+  ]
+}

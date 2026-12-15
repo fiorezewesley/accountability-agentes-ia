@@ -1,0 +1,25 @@
+# No Besu unico (QBFT, 1 validador) para o experimento E6 de rastreabilidade.
+# Tudo local e gratuito: chainId 1337, gas com preco zero (zeroBaseFee + min-gas-price=0).
+#   docker compose -f docker-compose.besu.yml up -d
+#   docker compose -f docker-compose.besu.yml logs -f besu
+#   docker compose -f docker-compose.besu.yml down        (para; os dados ficam em blockchain/besu/rede)
+name: mcp-a2a-lab-besu
+
+services:
+  besu:
+    image: ${BESU_IMAGE:-hyperledger/besu:26.10.2}
+    # Mesmo UID/GID do seu usuario: os arquivos em blockchain/besu/rede ficam seus
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    entrypoint: ["/bin/bash", "/config/iniciar.sh"]
+    volumes:
+      - ./blockchain/besu/qbft-config.json:/config/qbft-config.json:ro
+      - ./blockchain/besu/iniciar.sh:/config/iniciar.sh:ro
+      - ./blockchain/besu/rede:/rede
+    ports:
+      - "127.0.0.1:18545:8545"   # JSON-RPC so no localhost (evita 8545, comum em outros projetos)
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8545"]
+      interval: 3s
+      timeout: 2s
+      retries: 40
+    restart: unless-stopped

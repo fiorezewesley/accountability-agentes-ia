@@ -1,0 +1,794 @@
+{
+  "url": "http://127.0.0.1:18545",
+  "parametros": {
+    "corridas_por_variante": 10
+  },
+  "subida": {
+    "como": "ja estava no ar"
+  },
+  "no": {
+    "cliente": "besu/v26.10.2/linux-x86_64/openjdk-java-25",
+    "chain_id": 1337,
+    "consenso": "QBFT",
+    "validadores": [
+      "0xef4bf21993e4a55074bc65b95d776424bc2ec491"
+    ],
+    "bloco_atual": 12394,
+    "segundos_por_bloco_medido": 1.0,
+    "gas_price_rpc_wei": 0,
+    "base_fee_wei": 0
+  },
+  "implantacao": {
+    "ok": true,
+    "enviada": true,
+    "tx": "0xf81cafbf39c45fdaea63c4ff01a275b3fa071658c8da38e68e7d12e6b55bc2d7",
+    "bloco": 12395,
+    "indice": 0,
+    "gas": 1271867,
+    "ms": 474.97,
+    "endereco": "0x8002B7ae0032e39ec64ECe493AB727A8060eAb67",
+    "bytes_bytecode": 5701
+  },
+  "variantes": {
+    "ref": {
+      "descricao": "acao enviada primeiro, sem intervalo",
+      "corridas": 10,
+      "mesmo_bloco": 10,
+      "revogacao_a_frente": 0,
+      "acao_aceita": 10,
+      "coerentes": 10,
+      "motivos_recusa": []
+    },
+    "rev0": {
+      "descricao": "revogacao enviada primeiro, sem intervalo",
+      "corridas": 10,
+      "mesmo_bloco": 10,
+      "revogacao_a_frente": 0,
+      "acao_aceita": 10,
+      "coerentes": 10,
+      "motivos_recusa": []
+    },
+    "rev200": {
+      "descricao": "revogacao enviada 200 ms antes da acao",
+      "corridas": 10,
+      "mesmo_bloco": 10,
+      "revogacao_a_frente": 0,
+      "acao_aceita": 10,
+      "coerentes": 10,
+      "motivos_recusa": []
+    },
+    "prioridade": {
+      "descricao": "revogacao com preco de gas 1 wei, acao enviada primeiro",
+      "corridas": 10,
+      "mesmo_bloco": 10,
+      "revogacao_a_frente": 10,
+      "acao_aceita": 0,
+      "coerentes": 10,
+      "motivos_recusa": [
+        "A2: cadeia revogada"
+      ]
+    }
+  },
+  "corridas": [
+    {
+      "variante": "ref",
+      "rep": 0,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12405,
+        1
+      ],
+      "posicao_acao": [
+        12405,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "ref",
+      "rep": 1,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12408,
+        1
+      ],
+      "posicao_acao": [
+        12408,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "ref",
+      "rep": 2,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12411,
+        1
+      ],
+      "posicao_acao": [
+        12411,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "ref",
+      "rep": 3,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12414,
+        1
+      ],
+      "posicao_acao": [
+        12414,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "ref",
+      "rep": 4,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12417,
+        1
+      ],
+      "posicao_acao": [
+        12417,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "ref",
+      "rep": 5,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12420,
+        1
+      ],
+      "posicao_acao": [
+        12420,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "ref",
+      "rep": 6,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12423,
+        1
+      ],
+      "posicao_acao": [
+        12423,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "ref",
+      "rep": 7,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12426,
+        1
+      ],
+      "posicao_acao": [
+        12426,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "ref",
+      "rep": 8,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12429,
+        1
+      ],
+      "posicao_acao": [
+        12429,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "ref",
+      "rep": 9,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12432,
+        1
+      ],
+      "posicao_acao": [
+        12432,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev0",
+      "rep": 0,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12435,
+        1
+      ],
+      "posicao_acao": [
+        12435,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev0",
+      "rep": 1,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12438,
+        1
+      ],
+      "posicao_acao": [
+        12438,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev0",
+      "rep": 2,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12441,
+        1
+      ],
+      "posicao_acao": [
+        12441,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev0",
+      "rep": 3,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12444,
+        1
+      ],
+      "posicao_acao": [
+        12444,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev0",
+      "rep": 4,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12447,
+        1
+      ],
+      "posicao_acao": [
+        12447,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev0",
+      "rep": 5,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12450,
+        1
+      ],
+      "posicao_acao": [
+        12450,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev0",
+      "rep": 6,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12453,
+        1
+      ],
+      "posicao_acao": [
+        12453,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev0",
+      "rep": 7,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12456,
+        1
+      ],
+      "posicao_acao": [
+        12456,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev0",
+      "rep": 8,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12459,
+        1
+      ],
+      "posicao_acao": [
+        12459,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev0",
+      "rep": 9,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12462,
+        1
+      ],
+      "posicao_acao": [
+        12462,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev200",
+      "rep": 0,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12465,
+        1
+      ],
+      "posicao_acao": [
+        12465,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev200",
+      "rep": 1,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12468,
+        1
+      ],
+      "posicao_acao": [
+        12468,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev200",
+      "rep": 2,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12471,
+        1
+      ],
+      "posicao_acao": [
+        12471,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev200",
+      "rep": 3,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12474,
+        1
+      ],
+      "posicao_acao": [
+        12474,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev200",
+      "rep": 4,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12477,
+        1
+      ],
+      "posicao_acao": [
+        12477,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev200",
+      "rep": 5,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12480,
+        1
+      ],
+      "posicao_acao": [
+        12480,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev200",
+      "rep": 6,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12483,
+        1
+      ],
+      "posicao_acao": [
+        12483,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev200",
+      "rep": 7,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12486,
+        1
+      ],
+      "posicao_acao": [
+        12486,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev200",
+      "rep": 8,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12489,
+        1
+      ],
+      "posicao_acao": [
+        12489,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "rev200",
+      "rep": 9,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12492,
+        1
+      ],
+      "posicao_acao": [
+        12492,
+        0
+      ],
+      "revogacao_primeiro_no_ledger": false,
+      "acao_aceita": true,
+      "motivo": null,
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "prioridade",
+      "rep": 0,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12495,
+        0
+      ],
+      "posicao_acao": [
+        12495,
+        1
+      ],
+      "revogacao_primeiro_no_ledger": true,
+      "acao_aceita": false,
+      "motivo": "A2: cadeia revogada",
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "prioridade",
+      "rep": 1,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12498,
+        0
+      ],
+      "posicao_acao": [
+        12498,
+        1
+      ],
+      "revogacao_primeiro_no_ledger": true,
+      "acao_aceita": false,
+      "motivo": "A2: cadeia revogada",
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "prioridade",
+      "rep": 2,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12501,
+        0
+      ],
+      "posicao_acao": [
+        12501,
+        1
+      ],
+      "revogacao_primeiro_no_ledger": true,
+      "acao_aceita": false,
+      "motivo": "A2: cadeia revogada",
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "prioridade",
+      "rep": 3,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12504,
+        0
+      ],
+      "posicao_acao": [
+        12504,
+        1
+      ],
+      "revogacao_primeiro_no_ledger": true,
+      "acao_aceita": false,
+      "motivo": "A2: cadeia revogada",
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "prioridade",
+      "rep": 4,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12507,
+        0
+      ],
+      "posicao_acao": [
+        12507,
+        1
+      ],
+      "revogacao_primeiro_no_ledger": true,
+      "acao_aceita": false,
+      "motivo": "A2: cadeia revogada",
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "prioridade",
+      "rep": 5,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12510,
+        0
+      ],
+      "posicao_acao": [
+        12510,
+        1
+      ],
+      "revogacao_primeiro_no_ledger": true,
+      "acao_aceita": false,
+      "motivo": "A2: cadeia revogada",
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "prioridade",
+      "rep": 6,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12513,
+        0
+      ],
+      "posicao_acao": [
+        12513,
+        1
+      ],
+      "revogacao_primeiro_no_ledger": true,
+      "acao_aceita": false,
+      "motivo": "A2: cadeia revogada",
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "prioridade",
+      "rep": 7,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12516,
+        0
+      ],
+      "posicao_acao": [
+        12516,
+        1
+      ],
+      "revogacao_primeiro_no_ledger": true,
+      "acao_aceita": false,
+      "motivo": "A2: cadeia revogada",
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "prioridade",
+      "rep": 8,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12519,
+        0
+      ],
+      "posicao_acao": [
+        12519,
+        1
+      ],
+      "revogacao_primeiro_no_ledger": true,
+      "acao_aceita": false,
+      "motivo": "A2: cadeia revogada",
+      "coerente": true,
+      "revogacao_ok": true
+    },
+    {
+      "variante": "prioridade",
+      "rep": 9,
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        12522,
+        0
+      ],
+      "posicao_acao": [
+        12522,
+        1
+      ],
+      "revogacao_primeiro_no_ledger": true,
+      "acao_aceita": false,
+      "motivo": "A2: cadeia revogada",
+      "coerente": true,
+      "revogacao_ok": true
+    }
+  ]
+}

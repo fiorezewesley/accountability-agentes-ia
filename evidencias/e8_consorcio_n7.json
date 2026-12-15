@@ -1,0 +1,169 @@
+{
+  "n_validadores": 7,
+  "subida": {
+    "validadores": [
+      "0x0b0efdf9fa6107b96b5f088f9e910a015a9c85df",
+      "0x5e8543da753ed41988f40047889048a5caac8be8",
+      "0x9ac6849e9d23b0ceb2afda5488340b9fe18e9748",
+      "0xae5a05c0221a1b0070017a76818b64c6c0b0e613",
+      "0xbc8af2a04943184dc76f6e8619af77d91056900a",
+      "0xcf004cc89411993e4520ac66a413e19d371b1957",
+      "0xfe0ce2e849542c06456bd114eb73298a7bae8aba"
+    ],
+    "pares_do_no1": 6,
+    "segundos_ate_produzir_blocos": 32.6
+  },
+  "e7_resumo": {
+    "q1": {
+      "por_ameaca": {
+        "A1": {
+          "tentativas": 15,
+          "detectadas": 15,
+          "registradas_em_bloco": 15,
+          "taxa_deteccao": 1.0
+        },
+        "A2": {
+          "tentativas": 20,
+          "detectadas": 20,
+          "registradas_em_bloco": 20,
+          "taxa_deteccao": 1.0
+        },
+        "A3": {
+          "tentativas": 10,
+          "detectadas": 10,
+          "registradas_em_bloco": 0,
+          "taxa_deteccao": 1.0
+        },
+        "A4": {
+          "tentativas": 20,
+          "detectadas": 20,
+          "registradas_em_bloco": 15,
+          "taxa_deteccao": 1.0
+        },
+        "A5": {
+          "tentativas": 10,
+          "detectadas": 10,
+          "registradas_em_bloco": 10,
+          "taxa_deteccao": 1.0
+        }
+      },
+      "falsos_positivos": 0,
+      "execucoes_benignas": 5
+    },
+    "acuracia_atribuicao": 1.0,
+    "tempo_ate_recibo_ms": {
+      "registrarAgente": {
+        "n": 85,
+        "media": 977.544,
+        "p50": 969.68,
+        "p95": 1015.47,
+        "p99": 1036.18,
+        "min": 911.39,
+        "max": 1061.49,
+        "desvio": 28.056
+      },
+      "registrarDelegacao": {
+        "n": 85,
+        "media": 985.919,
+        "p50": 975.14,
+        "p95": 1024.72,
+        "p99": 1051.61,
+        "min": 910.06,
+        "max": 1377.9,
+        "desvio": 49.916
+      },
+      "registrarIntencao": {
+        "n": 30,
+        "media": 963.652,
+        "p50": 971.97,
+        "p95": 1016.89,
+        "p99": 1020.02,
+        "min": 609.84,
+        "max": 1020.02,
+        "desvio": 70.525
+      },
+      "registrarResultado": {
+        "n": 15,
+        "media": 955.919,
+        "p50": 954.14,
+        "p95": 1003.16,
+        "p99": 1013.96,
+        "min": 904.4,
+        "max": 1013.96,
+        "desvio": 33.63
+      },
+      "revogar": {
+        "n": 5,
+        "media": 963.562,
+        "p50": 962.78,
+        "p95": 982.61,
+        "p99": 982.61,
+        "min": 945.75,
+        "max": 982.61,
+        "desvio": 11.916
+      }
+    },
+    "segundos_por_bloco": 1.0
+  },
+  "tolerancia": {
+    "n": 7,
+    "f": 2,
+    "normal": {
+      "altura_inicio": 310,
+      "altura_fim": 325,
+      "blocos": 15,
+      "janela_s": 15
+    },
+    "com_f_parados": {
+      "parados": [
+        "besu7",
+        "besu6"
+      ],
+      "altura_inicio": 326,
+      "altura_fim": 331,
+      "blocos": 5,
+      "janela_s": 15,
+      "acao": {
+        "ok": true,
+        "ms_ate_recibo": 967.31,
+        "bloco": 335,
+        "org_c": "0x1cb5cfca04"
+      }
+    },
+    "com_f_mais_1_parados": {
+      "parados": [
+        "besu7",
+        "besu6",
+        "besu5"
+      ],
+      "altura_inicio": 335,
+      "altura_fim": 335,
+      "blocos": 0,
+      "janela_s": 15
+    },
+    "retomada": {
+      "retomou": true,
+      "segundos_ate_retomar": 37.7
+    },
+    "religados": {
+      "altura_inicio": 336,
+      "altura_fim": 351,
+      "blocos": 15,
+      "janela_s": 15
+    },
+    "sem_bifurcacao": {
+      "altura_comparada": 354,
+      "hashes_distintos": 1,
+      "mesma_cadeia": true,
+      "hashes": {
+        "besu1": "0x56c0865f286f03db95d27bef2601926fc1bc07e490b058274d3707272541d964",
+        "besu2": "0x56c0865f286f03db95d27bef2601926fc1bc07e490b058274d3707272541d964",
+        "besu3": "0x56c0865f286f03db95d27bef2601926fc1bc07e490b058274d3707272541d964",
+        "besu4": "0x56c0865f286f03db95d27bef2601926fc1bc07e490b058274d3707272541d964",
+        "besu5": "0x56c0865f286f03db95d27bef2601926fc1bc07e490b058274d3707272541d964",
+        "besu6": "0x56c0865f286f03db95d27bef2601926fc1bc07e490b058274d3707272541d964",
+        "besu7": "0x56c0865f286f03db95d27bef2601926fc1bc07e490b058274d3707272541d964"
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+.venv
+.chaves
+evidencias
+.git
+__pycache__
+blockchain/besu/rede

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+node_modules/
+.chaves/
+docs/
+blockchain/besu/rede/
+blockchain/besu/consorcio-n*/
+evidencias/*
+!evidencias/*.json
+!evidencias/*.csv

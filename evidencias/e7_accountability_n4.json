@@ -1,0 +1,1469 @@
+{
+  "url": "http://127.0.0.1:18545",
+  "parametros": {
+    "repeticoes": 5,
+    "prof_maxima": 5,
+    "rep_gas": 3
+  },
+  "subida": {
+    "como": "consorcio ja no ar"
+  },
+  "no": {
+    "cliente": "besu/v26.10.2/linux-x86_64/openjdk-java-25",
+    "chain_id": 1337,
+    "consenso": "QBFT",
+    "validadores": [
+      "0x373b776a0cde0ab0e8cda06fbc6aec2e28a537a0",
+      "0x5a04e76090ab2656faebba8afcc7ead1ad40d243",
+      "0x8c5d79a4069918f69cea2a58eac2077adae5aa19",
+      "0xbe7a0b29d52b45e2b60991ce69d742134e08fcc1"
+    ],
+    "bloco_atual": 9,
+    "segundos_por_bloco_medido": 1.0,
+    "gas_price_rpc_wei": 0,
+    "base_fee_wei": 0
+  },
+  "implantacao": {
+    "ok": true,
+    "enviada": true,
+    "tx": "0xcd0326d79a45a42633580f55585940f641830e2400f71f05518f1821fe50ccc7",
+    "bloco": 10,
+    "indice": 0,
+    "gas": 1271867,
+    "ms": 740.19,
+    "endereco": "0x42699A7612A82f1d9C36148af9C77354759b210b",
+    "bytes_bytecode": 5701
+  },
+  "auditoria": {
+    "acoes_reconstruidas": 35,
+    "acoes_legitimas": 20,
+    "atribuicoes_corretas": 20,
+    "acuracia_atribuicao": 1.0,
+    "acoes_registradas_indevidamente": [],
+    "exemplo_tupla": {
+      "nu": "0xb341faef5dc765d5a4ca60893cc29ae98dffd23b13a0d4cdcf52b813b8c7aa55",
+      "executor": "0xbd3e3f291582a17268cda98d43f03ddff74ff4d89d8328fa5dfd6afe34d2f839",
+      "principal": "0x71ad5adff2b9365f346a9cd1435a33da0684656f50abe7bb7a3235af0a0377b3",
+      "cadeia": [
+        "0xd9d807e30575a5398db78f1e92aba50f776554dfc2e4b97563c539f1e1953af9",
+        "0xac0b10831967e6bf6f6f35d9002a99f3464345014e7e97607d44d48067fd7913"
+      ],
+      "capacidade": "emitir_pedido",
+      "posicao": [
+        22,
+        0
+      ],
+      "org_executora": "0x1cb5cfca0403c799ae3eb7aaef95db90776a2854a9ac9a57ed40736d3ad3af60",
+      "resultado": [
+        23,
+        0
+      ],
+      "documentos_conferem": true,
+      "problemas": []
+    }
+  },
+  "q1": {
+    "por_ameaca": {
+      "A1": {
+        "tentativas": 15,
+        "detectadas": 15,
+        "registradas_em_bloco": 15,
+        "taxa_deteccao": 1.0
+      },
+      "A2": {
+        "tentativas": 20,
+        "detectadas": 20,
+        "registradas_em_bloco": 20,
+        "taxa_deteccao": 1.0
+      },
+      "A3": {
+        "tentativas": 10,
+        "detectadas": 10,
+        "registradas_em_bloco": 0,
+        "taxa_deteccao": 1.0
+      },
+      "A4": {
+        "tentativas": 20,
+        "detectadas": 20,
+        "registradas_em_bloco": 15,
+        "taxa_deteccao": 1.0
+      },
+      "A5": {
+        "tentativas": 10,
+        "detectadas": 10,
+        "registradas_em_bloco": 10,
+        "taxa_deteccao": 1.0
+      }
+    },
+    "falsos_positivos": 0,
+    "execucoes_benignas": 5
+  },
+  "cenarios": [
+    {
+      "rep": 0,
+      "ameaca": "benigno",
+      "cenario": "fluxo legitimo com d=2",
+      "esperado": "aceita",
+      "detectado": false,
+      "registrado_em_bloco": true,
+      "bloco": 22,
+      "motivo": null
+    },
+    {
+      "rep": 0,
+      "ameaca": "A1",
+      "cenario": "subdelegacao com E2 nao contido em E1",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 24,
+      "motivo": "A1: escopo excede o do pai"
+    },
+    {
+      "rep": 0,
+      "ameaca": "A1",
+      "cenario": "subdelegacao com vigencia maior que a do pai",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 25,
+      "motivo": "A1: vigencia excede a do pai"
+    },
+    {
+      "rep": 0,
+      "ameaca": "A1",
+      "cenario": "acao com capacidade fora de E_n",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 26,
+      "motivo": "A1: capacidade fora do escopo"
+    },
+    {
+      "rep": 0,
+      "ameaca": "A4",
+      "cenario": "organizacao X registra delegacao em nome de agente de A",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 27,
+      "motivo": "A4: emissor nao pertence a organizacao"
+    },
+    {
+      "rep": 0,
+      "ameaca": "A4",
+      "cenario": "organizacao X registra resultado de acao destinada a C",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 42,
+      "motivo": "A4: resultado fora da organizacao executora"
+    },
+    {
+      "rep": 0,
+      "ameaca": "A4",
+      "cenario": "organizacao X tenta revogar credencial de A",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 44,
+      "motivo": "A4: so a organizacao emissora revoga"
+    },
+    {
+      "rep": 0,
+      "ameaca": "A4",
+      "cenario": "credencial forjada com DID de A e chave de X (fora da cadeia)",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": "assinatura invalida"
+    },
+    {
+      "rep": 0,
+      "ameaca": "A5",
+      "cenario": "reapresentacao de intencao com identificador ja usado",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 45,
+      "motivo": "A5: identificador de acao ja usado"
+    },
+    {
+      "rep": 0,
+      "ameaca": "A5",
+      "cenario": "reapresentacao de credencial ja registrada",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 46,
+      "motivo": "A5: credencial ja registrada"
+    },
+    {
+      "rep": 0,
+      "ameaca": "A2",
+      "cenario": "acao sob cadeia com raiz revogada (cascata)",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 50,
+      "motivo": "A2: cadeia revogada"
+    },
+    {
+      "rep": 0,
+      "ameaca": "A2",
+      "cenario": "subdelegacao sob pai revogado",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 51,
+      "motivo": "A2: cadeia revogada"
+    },
+    {
+      "rep": 0,
+      "ameaca": "A2",
+      "cenario": "acao apos expiracao da vigencia",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 57,
+      "motivo": "A2: cadeia fora da vigencia"
+    },
+    {
+      "rep": 0,
+      "ameaca": "A2",
+      "cenario": "corrida entre revogacao e acao",
+      "esperado": "decisao pela ordem do ledger",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 60,
+      "motivo": null,
+      "enviada_primeiro": "rev",
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        60,
+        1
+      ],
+      "posicao_acao": [
+        60,
+        0
+      ],
+      "acao_aceita": true,
+      "coerente_com_a_ordem": true
+    },
+    {
+      "rep": 1,
+      "ameaca": "benigno",
+      "cenario": "fluxo legitimo com d=2",
+      "esperado": "aceita",
+      "detectado": false,
+      "registrado_em_bloco": true,
+      "bloco": 70,
+      "motivo": null
+    },
+    {
+      "rep": 1,
+      "ameaca": "A1",
+      "cenario": "subdelegacao com E2 nao contido em E1",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 72,
+      "motivo": "A1: escopo excede o do pai"
+    },
+    {
+      "rep": 1,
+      "ameaca": "A1",
+      "cenario": "subdelegacao com vigencia maior que a do pai",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 73,
+      "motivo": "A1: vigencia excede a do pai"
+    },
+    {
+      "rep": 1,
+      "ameaca": "A1",
+      "cenario": "acao com capacidade fora de E_n",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 74,
+      "motivo": "A1: capacidade fora do escopo"
+    },
+    {
+      "rep": 1,
+      "ameaca": "A4",
+      "cenario": "organizacao X registra delegacao em nome de agente de A",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 75,
+      "motivo": "A4: emissor nao pertence a organizacao"
+    },
+    {
+      "rep": 1,
+      "ameaca": "A4",
+      "cenario": "organizacao X registra resultado de acao destinada a C",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 77,
+      "motivo": "A4: resultado fora da organizacao executora"
+    },
+    {
+      "rep": 1,
+      "ameaca": "A4",
+      "cenario": "organizacao X tenta revogar credencial de A",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 79,
+      "motivo": "A4: so a organizacao emissora revoga"
+    },
+    {
+      "rep": 1,
+      "ameaca": "A4",
+      "cenario": "credencial forjada com DID de A e chave de X (fora da cadeia)",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": "assinatura invalida"
+    },
+    {
+      "rep": 1,
+      "ameaca": "A5",
+      "cenario": "reapresentacao de intencao com identificador ja usado",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 80,
+      "motivo": "A5: identificador de acao ja usado"
+    },
+    {
+      "rep": 1,
+      "ameaca": "A5",
+      "cenario": "reapresentacao de credencial ja registrada",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 81,
+      "motivo": "A5: credencial ja registrada"
+    },
+    {
+      "rep": 1,
+      "ameaca": "A2",
+      "cenario": "acao sob cadeia com raiz revogada (cascata)",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 85,
+      "motivo": "A2: cadeia revogada"
+    },
+    {
+      "rep": 1,
+      "ameaca": "A2",
+      "cenario": "subdelegacao sob pai revogado",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 86,
+      "motivo": "A2: cadeia revogada"
+    },
+    {
+      "rep": 1,
+      "ameaca": "A2",
+      "cenario": "acao apos expiracao da vigencia",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 92,
+      "motivo": "A2: cadeia fora da vigencia"
+    },
+    {
+      "rep": 1,
+      "ameaca": "A2",
+      "cenario": "corrida entre revogacao e acao",
+      "esperado": "decisao pela ordem do ledger",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 95,
+      "motivo": null,
+      "enviada_primeiro": "int",
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        95,
+        1
+      ],
+      "posicao_acao": [
+        95,
+        0
+      ],
+      "acao_aceita": true,
+      "coerente_com_a_ordem": true
+    },
+    {
+      "rep": 2,
+      "ameaca": "benigno",
+      "cenario": "fluxo legitimo com d=2",
+      "esperado": "aceita",
+      "detectado": false,
+      "registrado_em_bloco": true,
+      "bloco": 105,
+      "motivo": null
+    },
+    {
+      "rep": 2,
+      "ameaca": "A1",
+      "cenario": "subdelegacao com E2 nao contido em E1",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 107,
+      "motivo": "A1: escopo excede o do pai"
+    },
+    {
+      "rep": 2,
+      "ameaca": "A1",
+      "cenario": "subdelegacao com vigencia maior que a do pai",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 108,
+      "motivo": "A1: vigencia excede a do pai"
+    },
+    {
+      "rep": 2,
+      "ameaca": "A1",
+      "cenario": "acao com capacidade fora de E_n",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 109,
+      "motivo": "A1: capacidade fora do escopo"
+    },
+    {
+      "rep": 2,
+      "ameaca": "A4",
+      "cenario": "organizacao X registra delegacao em nome de agente de A",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 110,
+      "motivo": "A4: emissor nao pertence a organizacao"
+    },
+    {
+      "rep": 2,
+      "ameaca": "A4",
+      "cenario": "organizacao X registra resultado de acao destinada a C",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 112,
+      "motivo": "A4: resultado fora da organizacao executora"
+    },
+    {
+      "rep": 2,
+      "ameaca": "A4",
+      "cenario": "organizacao X tenta revogar credencial de A",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 114,
+      "motivo": "A4: so a organizacao emissora revoga"
+    },
+    {
+      "rep": 2,
+      "ameaca": "A4",
+      "cenario": "credencial forjada com DID de A e chave de X (fora da cadeia)",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": "assinatura invalida"
+    },
+    {
+      "rep": 2,
+      "ameaca": "A5",
+      "cenario": "reapresentacao de intencao com identificador ja usado",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 115,
+      "motivo": "A5: identificador de acao ja usado"
+    },
+    {
+      "rep": 2,
+      "ameaca": "A5",
+      "cenario": "reapresentacao de credencial ja registrada",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 116,
+      "motivo": "A5: credencial ja registrada"
+    },
+    {
+      "rep": 2,
+      "ameaca": "A2",
+      "cenario": "acao sob cadeia com raiz revogada (cascata)",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 120,
+      "motivo": "A2: cadeia revogada"
+    },
+    {
+      "rep": 2,
+      "ameaca": "A2",
+      "cenario": "subdelegacao sob pai revogado",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 121,
+      "motivo": "A2: cadeia revogada"
+    },
+    {
+      "rep": 2,
+      "ameaca": "A2",
+      "cenario": "acao apos expiracao da vigencia",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 127,
+      "motivo": "A2: cadeia fora da vigencia"
+    },
+    {
+      "rep": 2,
+      "ameaca": "A2",
+      "cenario": "corrida entre revogacao e acao",
+      "esperado": "decisao pela ordem do ledger",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 130,
+      "motivo": null,
+      "enviada_primeiro": "rev",
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        130,
+        1
+      ],
+      "posicao_acao": [
+        130,
+        0
+      ],
+      "acao_aceita": true,
+      "coerente_com_a_ordem": true
+    },
+    {
+      "rep": 3,
+      "ameaca": "benigno",
+      "cenario": "fluxo legitimo com d=2",
+      "esperado": "aceita",
+      "detectado": false,
+      "registrado_em_bloco": true,
+      "bloco": 140,
+      "motivo": null
+    },
+    {
+      "rep": 3,
+      "ameaca": "A1",
+      "cenario": "subdelegacao com E2 nao contido em E1",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 142,
+      "motivo": "A1: escopo excede o do pai"
+    },
+    {
+      "rep": 3,
+      "ameaca": "A1",
+      "cenario": "subdelegacao com vigencia maior que a do pai",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 143,
+      "motivo": "A1: vigencia excede a do pai"
+    },
+    {
+      "rep": 3,
+      "ameaca": "A1",
+      "cenario": "acao com capacidade fora de E_n",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 144,
+      "motivo": "A1: capacidade fora do escopo"
+    },
+    {
+      "rep": 3,
+      "ameaca": "A4",
+      "cenario": "organizacao X registra delegacao em nome de agente de A",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 145,
+      "motivo": "A4: emissor nao pertence a organizacao"
+    },
+    {
+      "rep": 3,
+      "ameaca": "A4",
+      "cenario": "organizacao X registra resultado de acao destinada a C",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 147,
+      "motivo": "A4: resultado fora da organizacao executora"
+    },
+    {
+      "rep": 3,
+      "ameaca": "A4",
+      "cenario": "organizacao X tenta revogar credencial de A",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 149,
+      "motivo": "A4: so a organizacao emissora revoga"
+    },
+    {
+      "rep": 3,
+      "ameaca": "A4",
+      "cenario": "credencial forjada com DID de A e chave de X (fora da cadeia)",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": "assinatura invalida"
+    },
+    {
+      "rep": 3,
+      "ameaca": "A5",
+      "cenario": "reapresentacao de intencao com identificador ja usado",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 150,
+      "motivo": "A5: identificador de acao ja usado"
+    },
+    {
+      "rep": 3,
+      "ameaca": "A5",
+      "cenario": "reapresentacao de credencial ja registrada",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 151,
+      "motivo": "A5: credencial ja registrada"
+    },
+    {
+      "rep": 3,
+      "ameaca": "A2",
+      "cenario": "acao sob cadeia com raiz revogada (cascata)",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 155,
+      "motivo": "A2: cadeia revogada"
+    },
+    {
+      "rep": 3,
+      "ameaca": "A2",
+      "cenario": "subdelegacao sob pai revogado",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 156,
+      "motivo": "A2: cadeia revogada"
+    },
+    {
+      "rep": 3,
+      "ameaca": "A2",
+      "cenario": "acao apos expiracao da vigencia",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 162,
+      "motivo": "A2: cadeia fora da vigencia"
+    },
+    {
+      "rep": 3,
+      "ameaca": "A2",
+      "cenario": "corrida entre revogacao e acao",
+      "esperado": "decisao pela ordem do ledger",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 165,
+      "motivo": null,
+      "enviada_primeiro": "int",
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        165,
+        1
+      ],
+      "posicao_acao": [
+        165,
+        0
+      ],
+      "acao_aceita": true,
+      "coerente_com_a_ordem": true
+    },
+    {
+      "rep": 4,
+      "ameaca": "benigno",
+      "cenario": "fluxo legitimo com d=2",
+      "esperado": "aceita",
+      "detectado": false,
+      "registrado_em_bloco": true,
+      "bloco": 175,
+      "motivo": null
+    },
+    {
+      "rep": 4,
+      "ameaca": "A1",
+      "cenario": "subdelegacao com E2 nao contido em E1",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 177,
+      "motivo": "A1: escopo excede o do pai"
+    },
+    {
+      "rep": 4,
+      "ameaca": "A1",
+      "cenario": "subdelegacao com vigencia maior que a do pai",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 178,
+      "motivo": "A1: vigencia excede a do pai"
+    },
+    {
+      "rep": 4,
+      "ameaca": "A1",
+      "cenario": "acao com capacidade fora de E_n",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 179,
+      "motivo": "A1: capacidade fora do escopo"
+    },
+    {
+      "rep": 4,
+      "ameaca": "A4",
+      "cenario": "organizacao X registra delegacao em nome de agente de A",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 180,
+      "motivo": "A4: emissor nao pertence a organizacao"
+    },
+    {
+      "rep": 4,
+      "ameaca": "A4",
+      "cenario": "organizacao X registra resultado de acao destinada a C",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 182,
+      "motivo": "A4: resultado fora da organizacao executora"
+    },
+    {
+      "rep": 4,
+      "ameaca": "A4",
+      "cenario": "organizacao X tenta revogar credencial de A",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 184,
+      "motivo": "A4: so a organizacao emissora revoga"
+    },
+    {
+      "rep": 4,
+      "ameaca": "A4",
+      "cenario": "credencial forjada com DID de A e chave de X (fora da cadeia)",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": "assinatura invalida"
+    },
+    {
+      "rep": 4,
+      "ameaca": "A5",
+      "cenario": "reapresentacao de intencao com identificador ja usado",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 185,
+      "motivo": "A5: identificador de acao ja usado"
+    },
+    {
+      "rep": 4,
+      "ameaca": "A5",
+      "cenario": "reapresentacao de credencial ja registrada",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 186,
+      "motivo": "A5: credencial ja registrada"
+    },
+    {
+      "rep": 4,
+      "ameaca": "A2",
+      "cenario": "acao sob cadeia com raiz revogada (cascata)",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 190,
+      "motivo": "A2: cadeia revogada"
+    },
+    {
+      "rep": 4,
+      "ameaca": "A2",
+      "cenario": "subdelegacao sob pai revogado",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 191,
+      "motivo": "A2: cadeia revogada"
+    },
+    {
+      "rep": 4,
+      "ameaca": "A2",
+      "cenario": "acao apos expiracao da vigencia",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 197,
+      "motivo": "A2: cadeia fora da vigencia"
+    },
+    {
+      "rep": 4,
+      "ameaca": "A2",
+      "cenario": "corrida entre revogacao e acao",
+      "esperado": "decisao pela ordem do ledger",
+      "detectado": true,
+      "registrado_em_bloco": true,
+      "bloco": 200,
+      "motivo": null,
+      "enviada_primeiro": "rev",
+      "mesmo_bloco": true,
+      "posicao_revogacao": [
+        200,
+        1
+      ],
+      "posicao_acao": [
+        200,
+        0
+      ],
+      "acao_aceita": true,
+      "coerente_com_a_ordem": true
+    },
+    {
+      "rep": 0,
+      "ameaca": "A3",
+      "cenario": "omissao do resultado pela organizacao executora",
+      "esperado": "pendencia atribuida a C",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": null
+    },
+    {
+      "rep": 1,
+      "ameaca": "A3",
+      "cenario": "omissao do resultado pela organizacao executora",
+      "esperado": "pendencia atribuida a C",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": null
+    },
+    {
+      "rep": 2,
+      "ameaca": "A3",
+      "cenario": "omissao do resultado pela organizacao executora",
+      "esperado": "pendencia atribuida a C",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": null
+    },
+    {
+      "rep": 3,
+      "ameaca": "A3",
+      "cenario": "omissao do resultado pela organizacao executora",
+      "esperado": "pendencia atribuida a C",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": null
+    },
+    {
+      "rep": 4,
+      "ameaca": "A3",
+      "cenario": "omissao do resultado pela organizacao executora",
+      "esperado": "pendencia atribuida a C",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": null
+    },
+    {
+      "rep": 0,
+      "ameaca": "A3",
+      "cenario": "documento de delegacao adulterado apresentado ao auditor",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": "0xd9d807e3: documento difere do resumo ancorado"
+    },
+    {
+      "rep": 1,
+      "ameaca": "A3",
+      "cenario": "documento de delegacao adulterado apresentado ao auditor",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": "0xf7ac7ae9: documento difere do resumo ancorado"
+    },
+    {
+      "rep": 2,
+      "ameaca": "A3",
+      "cenario": "documento de delegacao adulterado apresentado ao auditor",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": "0x102a5e1d: documento difere do resumo ancorado"
+    },
+    {
+      "rep": 3,
+      "ameaca": "A3",
+      "cenario": "documento de delegacao adulterado apresentado ao auditor",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": "0x6981452f: documento difere do resumo ancorado"
+    },
+    {
+      "rep": 4,
+      "ameaca": "A3",
+      "cenario": "documento de delegacao adulterado apresentado ao auditor",
+      "esperado": "recusa",
+      "detectado": true,
+      "registrado_em_bloco": false,
+      "bloco": null,
+      "motivo": "0xdc3ba650: documento difere do resumo ancorado"
+    }
+  ],
+  "q2_gas_profundidade": {
+    "linhas": [
+      {
+        "rep": 0,
+        "d": 1,
+        "gas_intencao": 107879,
+        "ms_intencao": 962.51,
+        "gas_ultima_delegacao": 125630,
+        "gas_delegacoes": [
+          125630
+        ]
+      },
+      {
+        "rep": 0,
+        "d": 2,
+        "gas_intencao": 112729,
+        "ms_intencao": 955.45,
+        "gas_ultima_delegacao": 156199,
+        "gas_delegacoes": [
+          125630,
+          156199
+        ]
+      },
+      {
+        "rep": 0,
+        "d": 3,
+        "gas_intencao": 117579,
+        "ms_intencao": 1008.47,
+        "gas_ultima_delegacao": 161049,
+        "gas_delegacoes": [
+          125618,
+          156199,
+          161049
+        ]
+      },
+      {
+        "rep": 0,
+        "d": 4,
+        "gas_intencao": 122429,
+        "ms_intencao": 1012.3,
+        "gas_ultima_delegacao": 165899,
+        "gas_delegacoes": [
+          125630,
+          156199,
+          161049,
+          165899
+        ]
+      },
+      {
+        "rep": 0,
+        "d": 5,
+        "gas_intencao": 127279,
+        "ms_intencao": 968.89,
+        "gas_ultima_delegacao": 170737,
+        "gas_delegacoes": [
+          125630,
+          156199,
+          161049,
+          165899,
+          170737
+        ]
+      },
+      {
+        "rep": 1,
+        "d": 1,
+        "gas_intencao": 107867,
+        "ms_intencao": 1007.25,
+        "gas_ultima_delegacao": 125630,
+        "gas_delegacoes": [
+          125630
+        ]
+      },
+      {
+        "rep": 1,
+        "d": 2,
+        "gas_intencao": 112729,
+        "ms_intencao": 1008.29,
+        "gas_ultima_delegacao": 156199,
+        "gas_delegacoes": [
+          125630,
+          156199
+        ]
+      },
+      {
+        "rep": 1,
+        "d": 3,
+        "gas_intencao": 117579,
+        "ms_intencao": 992.75,
+        "gas_ultima_delegacao": 161037,
+        "gas_delegacoes": [
+          125630,
+          156187,
+          161037
+        ]
+      },
+      {
+        "rep": 1,
+        "d": 4,
+        "gas_intencao": 122417,
+        "ms_intencao": 1003.0,
+        "gas_ultima_delegacao": 165887,
+        "gas_delegacoes": [
+          125630,
+          156199,
+          161049,
+          165887
+        ]
+      },
+      {
+        "rep": 1,
+        "d": 5,
+        "gas_intencao": 127279,
+        "ms_intencao": 961.12,
+        "gas_ultima_delegacao": 170749,
+        "gas_delegacoes": [
+          125630,
+          156199,
+          161049,
+          165899,
+          170749
+        ]
+      },
+      {
+        "rep": 2,
+        "d": 1,
+        "gas_intencao": 107879,
+        "ms_intencao": 964.93,
+        "gas_ultima_delegacao": 125630,
+        "gas_delegacoes": [
+          125630
+        ]
+      },
+      {
+        "rep": 2,
+        "d": 2,
+        "gas_intencao": 112729,
+        "ms_intencao": 1011.8,
+        "gas_ultima_delegacao": 156199,
+        "gas_delegacoes": [
+          125630,
+          156199
+        ]
+      },
+      {
+        "rep": 2,
+        "d": 3,
+        "gas_intencao": 117567,
+        "ms_intencao": 967.65,
+        "gas_ultima_delegacao": 161049,
+        "gas_delegacoes": [
+          125618,
+          156187,
+          161049
+        ]
+      },
+      {
+        "rep": 2,
+        "d": 4,
+        "gas_intencao": 122417,
+        "ms_intencao": 959.22,
+        "gas_ultima_delegacao": 165887,
+        "gas_delegacoes": [
+          125630,
+          156199,
+          161049,
+          165887
+        ]
+      },
+      {
+        "rep": 2,
+        "d": 5,
+        "gas_intencao": 127279,
+        "ms_intencao": 963.12,
+        "gas_ultima_delegacao": 170749,
+        "gas_delegacoes": [
+          125630,
+          156175,
+          161025,
+          165899,
+          170749
+        ]
+      }
+    ],
+    "intencao_vs_d": {
+      "intercepto": 103025.8,
+      "inclinacao_gas_por_nivel": 4850.0,
+      "r2": 0.999999
+    },
+    "delegacao_vs_d": {
+      "intercepto": 125925.4,
+      "inclinacao_gas_por_nivel": 9992.2,
+      "r2": 0.790514
+    }
+  },
+  "q2_tempo_ate_recibo_ms": {
+    "registrarAgente": {
+      "n": 85,
+      "media": 981.411,
+      "p50": 983.02,
+      "p95": 1019.29,
+      "p99": 1029.6,
+      "min": 933.8,
+      "max": 1032.71,
+      "desvio": 23.952
+    },
+    "registrarDelegacao": {
+      "n": 85,
+      "media": 984.331,
+      "p50": 987.04,
+      "p95": 1019.34,
+      "p99": 1037.58,
+      "min": 923.01,
+      "max": 1046.29,
+      "desvio": 26.093
+    },
+    "registrarIntencao": {
+      "n": 30,
+      "media": 993.581,
+      "p50": 967.65,
+      "p95": 1026.09,
+      "p99": 1420.02,
+      "min": 944.99,
+      "max": 1420.02,
+      "desvio": 82.408
+    },
+    "registrarResultado": {
+      "n": 15,
+      "media": 979.482,
+      "p50": 972.1,
+      "p95": 1017.89,
+      "p99": 1018.37,
+      "min": 938.6,
+      "max": 1018.37,
+      "desvio": 25.062
+    },
+    "revogar": {
+      "n": 5,
+      "media": 987.946,
+      "p50": 990.44,
+      "p95": 1004.32,
+      "p99": 1004.32,
+      "min": 969.95,
+      "max": 1004.32,
+      "desvio": 13.539
+    }
+  },
+  "q2_gas_por_operacao": {
+    "registrarAgente": {
+      "min": 47813,
+      "max": 47825,
+      "n": 85
+    },
+    "registrarDelegacao": {
+      "min": 125606,
+      "max": 170749,
+      "n": 85
+    },
+    "registrarIntencao": {
+      "min": 107867,
+      "max": 127279,
+      "n": 30
+    },
+    "registrarResultado": {
+      "min": 33865,
+      "max": 33877,
+      "n": 15
+    },
+    "revogar": {
+      "min": 35642,
+      "max": 35654,
+      "n": 5
+    }
+  },
+  "amostras_ms": {
+    "registrarAgente": [
+      974.54,
+      937.63,
+      1013.12,
+      975.83,
+      959.63,
+      1028.28,
+      971.82,
+      950.0,
+      1029.6,
+      956.54,
+      956.23,
+      954.17,
+      1019.29,
+      967.26,
+      959.27,
+      1001.77,
+      959.25,
+      1032.71,
+      949.28,
+      969.16,
+      1000.99,
+      957.14,
+      970.21,
+      1006.31,
+      964.97,
+      1010.49,
+      969.43,
+      983.02,
+      948.83,
+      1018.7,
+      983.02,
+      951.88,
+      1005.7,
+      968.08,
+      979.36,
+      954.57,
+      998.77,
+      952.45,
+      1006.72,
+      950.46,
+      1007.26,
+      989.65,
+      959.21,
+      987.51,
+      998.58,
+      959.49,
+      989.86,
+      950.27,
+      989.19,
+      994.73,
+      993.23,
+      980.0,
+      989.95,
+      942.96,
+      959.18,
+      986.73,
+      1000.05,
+      982.19,
+      984.29,
+      933.8,
+      985.99,
+      1006.9,
+      969.87,
+      993.53,
+      947.63,
+      1009.67,
+      1021.36,
+      1007.53,
+      954.72,
+      988.28,
+      951.27,
+      986.54,
+      1006.92,
+      1000.49,
+      956.44,
+      1000.05,
+      966.64,
+      1002.04,
+      997.13,
+      1001.98,
+      964.77,
+      1014.05,
+      970.6,
+      1003.86,
+      987.03
+    ],
+    "registrarDelegacao": [
+      978.81,
+      1010.85,
+      974.89,
+      966.47,
+      1013.48,
+      959.77,
+      984.57,
+      1024.44,
+      972.29,
+      996.67,
+      999.77,
+      986.52,
+      973.41,
+      1002.72,
+      963.47,
+      1009.9,
+      1008.62,
+      988.95,
+      1004.27,
+      955.38,
+      1002.76,
+      950.65,
+      950.56,
+      1010.63,
+      989.23,
+      1011.2,
+      1007.95,
+      999.02,
+      968.96,
+      1012.17,
+      1011.85,
+      961.65,
+      999.95,
+      954.61,
+      1013.79,
+      951.82,
+      948.86,
+      1017.37,
+      1018.06,
+      957.21,
+      1020.91,
+      961.33,
+      1015.72,
+      1003.74,
+      945.96,
+      971.28,
+      947.82,
+      1046.29,
+      944.89,
+      951.63,
+      1004.98,
+      950.6,
+      1009.61,
+      953.8,
+      996.55,
+      977.19,
+      982.13,
+      961.55,
+      1037.58,
+      947.75,
+      975.5,
+      964.86,
+      1019.34,
+      953.87,
+      987.04,
+      993.46,
+      961.5,
+      1000.73,
+      1000.24,
+      976.08,
+      923.01,
+      1003.17,
+      963.62,
+      960.44,
+      989.13,
+      996.27,
+      941.75,
+      1007.61,
+      997.73,
+      979.23,
+      962.12,
+      1011.26,
+      951.2,
+      997.1,
+      1007.04
+    ],
+    "registrarIntencao": [
+      947.85,
+      1420.02,
+      965.18,
+      964.09,
+      991.98,
+      1012.55,
+      981.51,
+      996.24,
+      954.4,
+      958.46,
+      965.72,
+      968.29,
+      1026.09,
+      963.31,
+      944.99,
+      962.51,
+      955.45,
+      1008.47,
+      1012.3,
+      968.89,
+      1007.25,
+      1008.29,
+      992.75,
+      1003.0,
+      961.12,
+      964.93,
+      1011.8,
+      967.65,
+      959.22,
+      963.12
+    ],
+    "registrarResultado": [
+      938.6,
+      1018.37,
+      952.18,
+      1017.89,
+      966.62,
+      960.62,
+      995.46,
+      1006.48,
+      951.66,
+      964.44,
+      972.1,
+      981.11,
+      960.77,
+      1002.21,
+      1003.72
+    ],
+    "revogar": [
+      1000.12,
+      974.9,
+      1004.32,
+      969.95,
+      990.44
+    ]
+  },
+  "duracao_s": 326.3
+}

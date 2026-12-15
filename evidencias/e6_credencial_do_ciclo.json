@@ -1,0 +1,18 @@
+{
+  "id": "urn:uuid:c3912e7f-f61e-4e48-8aae-62b01a638c29",
+  "tipo": [
+    "CredencialVerificavel",
+    "CredencialLab"
+  ],
+  "emissor": "did:key:z6MkntGAF8q72gDiTYZUgnLjaoBACSCDp48wgCsVbbUNiwwi",
+  "emitidaEm": "2026-11-17T12:58:04+00:00",
+  "sujeito": {
+    "id": "did:example:aluno-42",
+    "curso": "ADS"
+  },
+  "prova": {
+    "tipo": "Ed25519Signature-lab",
+    "metodoVerificacao": "did:key:z6MkntGAF8q72gDiTYZUgnLjaoBACSCDp48wgCsVbbUNiwwi",
+    "valor": "c2YhAOZUZnZkr9HhOeae3-4ZPSRIIeWmLNasfZRKA6ZxuUqUXg95oWWe2cjkjVbunRPdrXVdZqrg-sbEOqL8DA"
+  }
+}
